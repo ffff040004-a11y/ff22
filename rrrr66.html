@@ -87,7 +87,7 @@
   </header>
 
   <div class="toolbar noPrint">
-    <label class="fileLabel" for="importStudents">استيراد ملف Excel للأسماء</label><input id="importStudents" type="file" accept=".xlsx,.xls,.csv,.txt" />
+    <label class="fileLabel" for="importStudents">📥 استيراد الأسماء (Excel / Word)</label><input id="importStudents" type="file" accept=".xlsx,.xls,.csv,.txt,.docx" />
     <button class="btn" id="addRowBtn">إضافة طالب</button>
     <button class="btn secondary" id="saveBtn">حفظ محلي</button>
     <button class="btn gold" id="toSummaryBtn">ترحيل إلى كشف التجميع</button>
@@ -103,7 +103,7 @@
       <div class="field"><label>الصف / الشعبة</label><input id="className" value="الصف / الشعبة" /></div>
       <div class="field"><label>اسم المعلم/ـة</label><input id="teacherName" value="اسم المعلم/ـة" /></div>
       <div class="field"><label>الفصل الدراسي</label><input id="termName" value="الفصل الدراسي" /></div>
-      <div class="hint">التصدير إلى نور يتم من الكشف النهائي بعد الترحيل. الاستيراد هنا للأسماء والبيانات الأساسية فقط، وليس من نظام نور.</div>
+      <div class="hint">التصدير إلى نور يتم من الكشف النهائي بعد الترحيل. الاستيراد يدعم الآن ملفات Excel وWord وCSV للأسماء والبيانات الأساسية فقط، وليس من نظام نور.</div>
       <div class="smallBtns"><button class="btn secondary" onclick="printCurrent('teacher')">طباعة كشف المعلم</button><button class="btn secondary" onclick="printCurrent('summary')">طباعة كشف التجميع</button></div>
       <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
       <h2>توزيع الدرجات</h2>
@@ -229,6 +229,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.7.0/mammoth.browser.min.js"></script>
 <script>
 const columns = [
   {key:'serial', label:'م', max:null, readonly:true},
@@ -567,7 +568,35 @@ function importStudentsFile(file){
     reader.onload=e=>{try{const wb=XLSX.read(e.target.result,{type:'array'});const ws=wb.Sheets[wb.SheetNames[0]];const data=XLSX.utils.sheet_to_json(ws,{header:1,defval:''});importStructuredRows(data);}catch(err){console.error(err);toast('تعذر قراءة ملف Excel، تأكد من أنه غير محمي');}};
     reader.readAsArrayBuffer(file); return;
   }
+  if(ext==='docx'){ importDocxFile(file); return; }
   const reader=new FileReader();reader.onload=e=>{let text=e.target.result;const data=parseCSV(text);importStructuredRows(data)};reader.readAsText(file,'UTF-8')
+}
+function importPlainNameList(lines){
+  const names=lines.map(l=>String(l??'').trim()).filter(l=>l);
+  if(!names.length){toast('لم يتم العثور على أسماء في الملف');return;}
+  rows = names.map((name,i)=>{const br=blankRow(i+1); br.studentName=name; return br;});
+  summaryRows=[];
+  renderBody(); renderSummary(); updateStats(); save(false);
+  toast('تم استيراد أسماء الطلاب من ملف Word بنجاح');
+}
+function importDocxFile(file){
+  if(typeof mammoth==='undefined'){toast('تشغيل استيراد Word يحتاج اتصالًا بالإنترنت لتحميل مكتبة القراءة');return;}
+  const reader=new FileReader();
+  reader.onload=e=>{
+    mammoth.convertToHtml({arrayBuffer:e.target.result}).then(result=>{
+      const tmp=document.createElement('div'); tmp.innerHTML=result.value;
+      const table=tmp.querySelector('table');
+      if(table){
+        const data=[...table.querySelectorAll('tr')].map(tr=>[...tr.querySelectorAll('td,th')].map(td=>td.textContent.trim()));
+        if(!data.length){toast('لم يتم العثور على محتوى في ملف Word');return;}
+        importStructuredRows(data);
+      }else{
+        const lines=[...tmp.querySelectorAll('p,li')].map(p=>p.textContent.trim());
+        importPlainNameList(lines);
+      }
+    }).catch(err=>{console.error(err);toast('تعذر قراءة ملف Word، تأكد من أنه غير محمي');});
+  };
+  reader.readAsArrayBuffer(file);
 }
 function exportExcel(filename, headers, data){
   const meta=`<meta charset="utf-8">`; const style=`<style>table{border-collapse:collapse;direction:rtl;font-family:Tahoma}td,th{border:1px solid #999;padding:6px;text-align:center}th{background:#0f1d3d;color:white}</style>`;
