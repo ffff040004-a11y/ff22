@@ -18,16 +18,65 @@
   .hero h1{margin:0 0 6px;font-size:clamp(22px,3vw,36px);letter-spacing:-.5px}
   .hero p{margin:0;color:#dce6fa;font-size:15px;line-height:1.8}.badge{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:10px 14px;border-radius:999px;white-space:nowrap}.badge b{color:#ffe9a8}
   .toolbar{margin:16px 0;display:grid;grid-template-columns:repeat(6,minmax(120px,1fr));gap:10px}.btn,.fileLabel{border:0;border-radius:14px;padding:12px 13px;background:var(--navy);color:white;font-weight:800;cursor:pointer;box-shadow:0 8px 18px rgba(15,29,61,.12);text-align:center;font-size:14px}.btn:hover,.fileLabel:hover{filter:brightness(1.08)}.btn.secondary{background:white;color:var(--navy);border:1px solid var(--line)}.btn.gold{background:var(--gold);color:#18213b}.btn.green{background:var(--ok)}.btn.red{background:var(--danger)} input[type=file]{display:none}
-  .grid{display:grid;grid-template-columns:330px 1fr;gap:14px}.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px}.panel h2{margin:0 0 12px;font-size:18px;color:var(--navy)}.field{display:grid;gap:6px;margin:9px 0}.field label{font-weight:800;color:#31405e;font-size:13px}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 11px;font-size:14px;background:#fff}.hint{font-size:12px;color:var(--muted);line-height:1.7}.smallBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tab{border:1px solid var(--line);background:white;color:var(--navy);font-weight:900;border-radius:999px;padding:10px 15px;cursor:pointer}.tab.active{background:var(--navy);color:white;border-color:var(--navy)}.section{display:none}.section.active{display:block}.tableWrap{overflow:auto;border:1px solid var(--line);border-radius:18px;background:white;max-height:70vh}.tableWrap::-webkit-scrollbar{height:12px;width:12px}.tableWrap::-webkit-scrollbar-thumb{background:#b9c7dd;border-radius:999px}
-  table{border-collapse:separate;border-spacing:0;width:100%;min-width:1120px;direction:rtl}th,td{border-left:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px;text-align:center;vertical-align:middle}th{background:var(--navy);color:white;font-size:14px;position:sticky;top:0;z-index:3}th:first-child{border-top-right-radius:16px}th:last-child{border-top-left-radius:16px}tbody tr:nth-child(even){background:#f8fbff}td input{width:100%;min-width:66px;border:1px solid transparent;background:transparent;border-radius:10px;padding:8px;text-align:center;font-size:15px;color:#111827;font-weight:700}td input:focus{outline:2px solid rgba(202,167,91,.45);background:white;border-color:var(--gold)}.nameInput{min-width:260px;text-align:right!important}.maxBox{display:grid;gap:3px;justify-items:center}.maxBox span{font-size:12px;color:#dfe7f7}.maxBox input{width:62px;border-radius:9px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:white;text-align:center;padding:4px;font-weight:900}.total{font-weight:900;color:#064e3b;background:#ecfdf5!important}.bad{background:#fef2f2!important;color:#991b1b!important}.summaryCards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 12px}.card{border:1px solid var(--line);border-radius:16px;padding:12px;background:linear-gradient(180deg,#fff,#f8fbff)}.card b{font-size:24px;color:var(--navy)}.card span{display:block;color:var(--muted);font-size:13px;margin-top:4px}.footerBrand{text-align:center;color:#667085;margin:16px 0 0;font-weight:800;font-size:13px}.footerBrand a{color:var(--navy);text-decoration:none}.toast{position:fixed;bottom:18px;right:18px;background:#111827;color:#fff;padding:12px 16px;border-radius:14px;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s;z-index:99}.toast.show{opacity:1;transform:translateY(0)}
-  @media(max-width:980px){.hero{grid-template-columns:1fr}.toolbar{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.summaryCards{grid-template-columns:repeat(2,1fr)}.app{padding:10px}.tableWrap{max-height:none}.btn,.fileLabel{font-size:13px;padding:11px 9px}}
+  body{overflow-x:hidden}
+  .grid{display:grid;grid-template-columns:300px 1fr;gap:14px;min-width:0}.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;min-width:0}.panel h2{margin:0 0 12px;font-size:18px;color:var(--navy)}.field{display:grid;gap:6px;margin:9px 0}.field label{font-weight:800;color:#31405e;font-size:13px}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 11px;font-size:14px;background:#fff}.hint{font-size:12px;color:var(--muted);line-height:1.7}.smallBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tab{border:1px solid var(--line);background:white;color:var(--navy);font-weight:900;border-radius:999px;padding:10px 15px;cursor:pointer}.tab.active{background:var(--navy);color:white;border-color:var(--navy)}.section{display:none}.section.active{display:block}.tableWrap{overflow:auto;border:1px solid var(--line);border-radius:18px;background:white;max-height:70vh;min-width:0}.tableWrap::-webkit-scrollbar{height:12px;width:12px}.tableWrap::-webkit-scrollbar-thumb{background:#b9c7dd;border-radius:999px}.scrollHint{display:none;align-items:center;justify-content:center;gap:6px;color:var(--muted);font-size:12.5px;font-weight:700;margin:0 0 8px}.scrollHint.show{display:flex}
+  table{border-collapse:separate;border-spacing:0;width:100%;min-width:980px;direction:rtl}th,td{border-left:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px;text-align:center;vertical-align:middle}th{background:var(--navy);color:white;font-size:14px;position:sticky;top:0;z-index:3}th:first-child{border-top-right-radius:16px}th:last-child{border-top-left-radius:16px}tbody tr:nth-child(even){background:#f8fbff}td input{width:100%;min-width:54px;border:1px solid transparent;background:transparent;border-radius:10px;padding:8px;text-align:center;font-size:15px;color:#111827;font-weight:700}td input:focus{outline:2px solid rgba(202,167,91,.45);background:white;border-color:var(--gold)}.nameInput{min-width:200px;text-align:right!important}.maxBox{display:grid;gap:3px;justify-items:center}.maxBox span{font-size:12px;color:#dfe7f7}.maxBox input{width:62px;border-radius:9px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:white;text-align:center;padding:4px;font-weight:900}.total{font-weight:900;color:#064e3b;background:#ecfdf5!important}.bad{background:#fef2f2!important;color:#991b1b!important}.summaryCards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 12px}.card{border:1px solid var(--line);border-radius:16px;padding:12px;background:linear-gradient(180deg,#fff,#f8fbff)}.card b{font-size:24px;color:var(--navy)}.card span{display:block;color:var(--muted);font-size:13px;margin-top:4px}.footerBrand{text-align:center;color:#667085;margin:16px 0 0;font-weight:800;font-size:13px}.footerBrand a{color:var(--navy);text-decoration:none}.toast{position:fixed;bottom:18px;right:18px;background:#111827;color:#fff;padding:12px 16px;border-radius:14px;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s;z-index:99}.toast.show{opacity:1;transform:translateY(0)}
+  @media(max-width:1320px){.grid{grid-template-columns:260px 1fr}.toolbar{grid-template-columns:repeat(3,1fr)}.scrollHint.autoshow{display:flex}}
+  @media(max-width:980px){.hero{grid-template-columns:1fr}.toolbar{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.summaryCards{grid-template-columns:repeat(2,1fr)}.app{padding:10px}.tableWrap{max-height:none}.btn,.fileLabel{font-size:13px;padding:11px 9px}.scrollHint.autoshow{display:flex}}
   @media print{
-    @page{size:A4 portrait;margin:8mm}html,body{width:210mm;min-height:297mm;background:white!important;overflow:hidden}.app{padding:0;max-width:none}.noPrint,.toolbar,.tabs,.footerBrand,.toast{display:none!important}.hero{box-shadow:none;border-radius:0;padding:8mm 7mm;background:white!important;color:#111!important;border-bottom:2px solid #111}.hero p,.badge{display:none}.grid{display:block}.panel{box-shadow:none;border:0;padding:0}.panel.settings{display:none}.section{display:none!important}.section.printMe{display:block!important}.tableWrap{border:0;overflow:hidden;max-height:none;border-radius:0}table{min-width:0;width:100%;font-size:8.2px;page-break-inside:auto;table-layout:fixed}th,td{padding:2.4px 1.5px;line-height:1.25;overflow:hidden;text-overflow:clip}th{position:static;background:#111d3c!important;color:white!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}td input{border:0;padding:1px;font-size:8.2px;background:transparent!important;color:#111!important;font-weight:700}.nameInput{min-width:0!important;text-align:right!important}.maxBox input{color:white!important;border:0}.summaryCards{display:none}button{display:none!important}
+    @page{size:A4 portrait;margin:1.5cm}
+    html,body{width:210mm;background:white!important}
+    *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;color-adjust:exact!important}
+    .app{padding:0;max-width:none}
+    .noPrint,.toolbar,.tabs,.footerBrand,.toast{display:none!important}
+    .hero{display:none!important}
+    .grid{display:block}
+    .panel{box-shadow:none;border:0;padding:0}
+    .panel.settings{display:none}
+    .section{display:none!important}
+    .section.printMe{display:block!important}
+    .summaryCards{display:none}
+    button{display:none!important}
+    tr,.field,.grid,.sigBlock{break-inside:avoid;page-break-inside:avoid}
+    .tableWrap{border:0;overflow:visible!important;max-height:none;border-radius:0}
+    table{min-width:0;width:100%;table-layout:fixed;page-break-inside:auto}
+    th,td{padding:2.4px 1.5px;line-height:1.25;overflow:hidden;word-break:break-word;text-overflow:clip}
+    th{position:static;background:#111d3c!important;color:white!important}
+    td input{border:0;padding:1px;background:transparent!important;color:#111!important;font-weight:700}
+    .nameInput{min-width:0!important;text-align:right!important}
+    .maxBox input{color:white!important;border:0}
+    body[data-print-orient="portrait"] table,body[data-print-orient="portrait"] td input{font-size:8.2px}
+    body[data-print-orient="landscape"] table,body[data-print-orient="landscape"] td input{font-size:10.5px}
+    body[data-print-orient="landscape"] th,body[data-print-orient="landscape"] td{padding:4px 3px}
+    #printWrapTable>thead{display:table-header-group!important}
+    body[data-print-cliche="off"] .cliche-wrap{display:none!important}
   }
+  #printWrapTable{width:100%;border-collapse:collapse}
+  #printWrapTable>thead{display:none}
+  #printWrapTable>tbody>tr>td{padding:0}
+  .cliche-wrap{display:none}
+  @media print{.cliche-wrap{display:block}}
+  .clichePreviewBox{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:10px}
+  .sigPad-modal{position:fixed;inset:0;background:rgba(15,29,61,.55);display:none;align-items:center;justify-content:center;z-index:200}
+  .sigPad-modal.show{display:flex}
+  .sigPad-box{background:#fff;border-radius:16px;padding:16px;width:min(420px,92vw);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+  .sigPad-tabs{display:flex;gap:6px;margin-bottom:10px}
+  .sigPad-tabs button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px;font-weight:800;cursor:pointer;color:var(--navy)}
+  .sigPad-tabs button.active{background:var(--navy);color:#fff}
+  .sigPad-canvas{border:1.5px dashed var(--line);border-radius:10px;width:100%;height:150px;touch-action:none;cursor:crosshair}
+  .sigPad-typeInput{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px;margin-bottom:8px}
+  .sigPad-typePreview{font-family:'Segoe Script','Brush Script MT',cursive;font-size:34px;text-align:center;padding:14px;color:#12203a}
+  .sigBlock{margin-top:14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .sigBlock img{max-height:70px;max-width:220px}
+  .sigLine{border-bottom:1px solid #999;min-width:220px;min-height:44px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px}
+
 </style>
 </head>
 <body>
+<table id="printWrapTable"><thead><tr><td>
+  <div id="clicheMount" class="cliche-wrap"></div>
+</td></tr></thead><tbody><tr><td>
 <div class="app">
   <header class="hero">
     <div>
@@ -59,6 +108,36 @@
       <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
       <h2>توزيع الدرجات</h2>
       <div id="maxEditor"></div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+      <h2>ترويسة الطباعة (الكليشة)</h2>
+      <div class="field"><label>منطقة التعليم</label><input id="regionName" placeholder="مثال: الرياض" /></div>
+      <div class="field"><label>العام الدراسي</label><input id="yearName" placeholder="مثال: 1447هـ" /></div>
+      <div class="field"><label>تصميم الكليشة</label>
+        <select id="clicheTheme">
+          <option value="default">التصميم الأول (الافتراضي)</option>
+          <option value="identity">التصميم الثاني (الهوية الوطنية)</option>
+        </select>
+      </div>
+      <div class="field"><label style="display:flex;align-items:center;gap:8px;font-weight:700;"><input type="checkbox" id="printClicheToggle" style="width:auto" checked> طباعة الكليشة</label></div>
+      <div class="field"><label>اتجاه الطباعة</label>
+        <select id="printOrientation">
+          <option value="portrait">عمودي (Portrait)</option>
+          <option value="landscape">أفقي (Landscape)</option>
+        </select>
+      </div>
+      <div class="hint">معاينة الكليشة كما ستظهر في أعلى كل صفحة عند الطباعة:</div>
+      <div class="clichePreviewBox"><div id="clichePreview"></div></div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+      <h2>التوقيع الإلكتروني</h2>
+      <div class="hint">توقيع المعلم/ـة يظهر أسفل كل كشف مطبوع.</div>
+      <div id="teacherSigMount"></div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+      <h2>النسخ الاحتياطي</h2>
+      <div class="smallBtns">
+        <button class="btn gold" id="btnExportBackup">⬇️ تنزيل نسخة احتياطية</button>
+        <button class="btn secondary" id="btnImportBackup">⬆️ استعادة نسخة</button>
+      </div>
+      <input type="file" id="restoreFile" accept=".json" style="display:none">
     </aside>
 
     <section class="panel">
@@ -75,22 +154,37 @@
         <div class="card"><b id="readyRows">0</b><span>جاهز للتصدير</span></div>
       </div>
 
+
       <div id="teacher" class="section active printMe">
+        <div class="secTools noPrint" style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:8px;">
+          <button class="btn secondary" style="padding:8px 12px;" onclick="printCurrent('teacher')" title="طباعة">🖨️</button>
+          <button class="btn secondary" style="padding:8px 12px;" onclick="save(true)" title="حفظ">💾</button>
+        </div>
+        <div class="scrollHint autoshow noPrint">◀ مرّر يمينًا/يسارًا داخل الجدول لعرض بقية الأعمدة ▶</div>
         <div class="tableWrap">
           <table id="teacherTable">
+            <colgroup id="teacherColgroup"></colgroup>
             <thead><tr id="teacherHead"></tr></thead>
             <tbody id="teacherBody"></tbody>
           </table>
         </div>
+        <div class="sigBlock" id="teacherSigPrint1"></div>
       </div>
 
       <div id="summary" class="section">
+        <div class="secTools noPrint" style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:8px;">
+          <button class="btn secondary" style="padding:8px 12px;" onclick="printCurrent('summary')" title="طباعة">🖨️</button>
+          <button class="btn secondary" style="padding:8px 12px;" onclick="save(true)" title="حفظ">💾</button>
+        </div>
+        <div class="scrollHint autoshow noPrint">◀ مرّر يمينًا/يسارًا داخل الجدول لعرض بقية الأعمدة ▶</div>
         <div class="tableWrap">
           <table id="summaryTable">
+            <colgroup id="summaryColgroup"></colgroup>
             <thead><tr id="summaryHead"></tr></thead>
             <tbody id="summaryBody"></tbody>
           </table>
         </div>
+        <div class="sigBlock" id="teacherSigPrint2"></div>
       </div>
 
       <div id="guide" class="section noPrint">
@@ -106,9 +200,33 @@
     </section>
   </main>
 
+
   <div class="footerBrand noPrint">تصميم د/فواز | تفضل للمزيد هنا <a href="https://t.me/TAqhjT3MFVE1Yzk0" target="_blank">https://t.me/TAqhjT3MFVE1Yzk0</a></div>
 </div>
+</td></tr></tbody></table>
 <div class="toast" id="toast"></div>
+
+<div class="sigPad-modal noPrint" id="sigModal">
+  <div class="sigPad-box">
+    <h2 style="margin:0 0 10px;color:var(--navy);font-size:16px;">توقيع المعلم/ـة</h2>
+    <div class="sigPad-tabs">
+      <button type="button" id="sigTabDraw" class="active">✍️ رسم بالقلم</button>
+      <button type="button" id="sigTabType">🔤 كتابة بخط اليد</button>
+    </div>
+    <div id="sigDrawPane">
+      <canvas id="sigCanvas" class="sigPad-canvas" width="380" height="150"></canvas>
+    </div>
+    <div id="sigTypePane" style="display:none">
+      <input id="sigTypeInput" class="sigPad-typeInput" placeholder="اكتب الاسم هنا">
+      <div class="sigPad-typePreview" id="sigTypePreview"></div>
+    </div>
+    <div class="row-actions" style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+      <button class="btn secondary" id="sigClearBtn" type="button">🗑️ مسح</button>
+      <button class="btn gold" id="sigSaveBtn" type="button">✔️ حفظ التوقيع</button>
+      <button class="btn" style="background:#94a3b8" id="sigCancelBtn" type="button">إلغاء</button>
+    </div>
+  </div>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
@@ -142,6 +260,12 @@ function renderHead(){
   });
   head.querySelectorAll('input[data-maxkey]').forEach(inp=>inp.addEventListener('input',e=>{const col=columns.find(c=>c.key===e.target.dataset.maxkey);col.max=n(e.target.value);const totalCol=columns.find(c=>c.key==='total');totalCol.max=maxSum();calculateAll();renderMaxEditor();updateStats();save(false)}));
   $('grandMaxBadge').textContent=maxSum();$('fullMark').textContent=maxSum();renderSummaryHead();
+  renderColgroup('teacherColgroup', columns.map(c=>c.key==='studentName'?22:(c.key==='serial'?5:(c.key==='seatNumber'?9:(c.key==='total'?9:8.4)))));
+}
+function renderColgroup(id, widths){
+  const cg=$(id); if(!cg)return;
+  const sum=widths.reduce((s,w)=>s+w,0);
+  cg.innerHTML=widths.map(w=>`<col style="width:${(w/sum*100).toFixed(2)}%">`).join('');
 }
 function renderMaxEditor(){
   const box=$('maxEditor');box.innerHTML='';
@@ -180,12 +304,182 @@ function renderSummaryHead(){
   const h=$('summaryHead'); if(!h)return;
   const headers=['م','اسم الطالب / الطالبة','رقم الجلوس',`اختبارات قصيرة<br>${teacherMarkMax('midterm')}`,`أدوات تقويم متنوعة<br>${variedMax()}`,`اختبار نهاية الفصل<br>${teacherMarkMax('finalExam')}`,`المجموع<br>${teacherMarkMax('midterm')+variedMax()+teacherMarkMax('finalExam')}`];
   h.innerHTML=headers.map(x=>`<th>${x}</th>`).join('');
+  renderColgroup('summaryColgroup', [6,26,13,17,17,17,13]);
 }
 function renderSummary(){renderSummaryHead();const body=$('summaryBody');body.innerHTML='';summaryRows.forEach(r=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${r.serial}</td><td>${escapeHtml(r.studentName)}</td><td>${escapeHtml(r.seatNumber)}</td><td>${r.shortTests}</td><td>${r.variedAssessment}</td><td>${r.finalExam}</td><td class="total">${r.total}</td>`;body.appendChild(tr)});updateStats();}
 function escapeHtml(v){return String(v??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
 function updateStats(){$('countStudents').textContent=rows.length;$('avgTotal').textContent=rows.length?Math.round(rows.reduce((s,r)=>s+n(r.total),0)/rows.length):0;$('readyRows').textContent=summaryRows.length;$('grandMaxBadge').textContent=maxSum();$('fullMark').textContent=maxSum();}
-function save(show=true){const settings={schoolName:$('schoolName').value,subjectName:$('subjectName').value,className:$('className').value,teacherName:$('teacherName').value,termName:$('termName').value};localStorage.setItem('studentFollowupNoor',JSON.stringify({rows,summaryRows,columnsMax:columns.map(c=>({key:c.key,max:c.max})),settings}));if(show)toast('تم الحفظ محليًا');}
-function load(){const raw=localStorage.getItem('studentFollowupNoor');if(!raw)return false;try{const d=JSON.parse(raw);rows=d.rows||[];summaryRows=d.summaryRows||[];(d.columnsMax||[]).forEach(m=>{const c=columns.find(x=>x.key===m.key);if(c)c.max=m.max});if(d.settings)Object.entries(d.settings).forEach(([k,v])=>{if($(k))$(k).value=v});return true}catch(e){return false}}
+function save(show=true){const settings={schoolName:$('schoolName').value,subjectName:$('subjectName').value,className:$('className').value,teacherName:$('teacherName').value,termName:$('termName').value,regionName:$('regionName').value,yearName:$('yearName').value,clicheTheme:$('clicheTheme').value,printOrientation:$('printOrientation').value,printCliche:$('printClicheToggle').checked,teacherSig:teacherSig};localStorage.setItem('studentFollowupNoor',JSON.stringify({rows,summaryRows,columnsMax:columns.map(c=>({key:c.key,max:c.max})),settings}));renderPrintHeader();applyPrintOrientation();renderSigBlocks();if(show)toast('تم الحفظ محليًا');}
+function load(){const raw=localStorage.getItem('studentFollowupNoor');if(!raw)return false;try{const d=JSON.parse(raw);rows=d.rows||[];summaryRows=d.summaryRows||[];(d.columnsMax||[]).forEach(m=>{const c=columns.find(x=>x.key===m.key);if(c)c.max=m.max});if(d.settings){Object.entries(d.settings).forEach(([k,v])=>{if(k==='teacherSig'){teacherSig=v||'';return}if(k==='printCliche'){$('printClicheToggle').checked=v!==false;return}if($(k))$(k).value=v});}return true}catch(e){return false}}
+
+/* ===== Print cliché ===== */
+let teacherSig = '';
+function fallbackDots(v){return v && String(v).trim() ? v : '.......';}
+function buildClicheHTML(forPrint){
+  const s = {
+    school: $('schoolName') ? $('schoolName').value : '',
+    region: $('regionName') ? $('regionName').value : '',
+    year: $('yearName') ? $('yearName').value : '',
+    theme: $('clicheTheme') ? $('clicheTheme').value : 'default'
+  };
+  if(s.theme==='identity'){
+    return `
+    <div style="background:linear-gradient(90deg,#2fae95,#173a34);height:8px;border-radius:8px 8px 0 0"></div>
+    <div style="background:linear-gradient(135deg,#173a34,#0c211d);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;color:#fff;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <svg width="34" height="34" viewBox="0 0 34 34"><g fill="#ffffff">${[0,1,2].map(r=>[0,1,2].map(c=>`<circle cx="${5+c*12}" cy="${5+r*12}" r="2.4"></circle>`).join('')).join('')}</g></svg>
+        <div>
+          <div style="color:#59c7ac;font-weight:900;font-size:15px;">وزارة التعليم</div>
+          <div style="color:#c9d4d1;font-size:8.5px;direction:ltr;">Ministry of Education</div>
+        </div>
+      </div>
+      <div style="font-weight:800;font-size:13.5px;">الإدارة العامة للتعليم بمنطقة ${fallbackDots(s.region)}</div>
+    </div>
+    <div style="display:flex;justify-content:center;">
+      <div style="background:#fff;border:1.5px solid #173a34;border-radius:999px;padding:6px 26px;margin-top:-12px;font-weight:900;color:#12203a;font-size:13px;">${fallbackDots(s.school)}</div>
+    </div>`;
+  }
+  return `
+  <div style="background:linear-gradient(90deg,#0f1d3d,#0f7d8c);height:4px"></div>
+  <div style="background:#0f1d3d;padding:14px 20px;color:#fff;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+      <div style="font-size:13px;line-height:1.9;">
+        <div>إدارة تعليم منطقة ${fallbackDots(s.region)}</div>
+        <div>${fallbackDots(s.school)}</div>
+      </div>
+      <div style="font-size:13px;line-height:1.9;text-align:left;font-weight:800;">
+        <div>المملكة العربية السعودية</div>
+        <div>وزارة التعليم</div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,.25);margin-top:10px;padding-top:8px;text-align:center;font-weight:800;font-size:13.5px;">كشف متابعة الطالب ${fallbackDots(s.year)}</div>
+  </div>
+  <div style="background:#fff;padding:6px;text-align:center;letter-spacing:6px;color:var(--gold);font-size:11px;">• • • • • • • • • • • • • • •</div>`;
+}
+function renderPrintHeader(){
+  const html = buildClicheHTML();
+  const mount = $('clicheMount'); if(mount) mount.innerHTML = html;
+  const prev = $('clichePreview'); if(prev) prev.innerHTML = html;
+}
+function applyPrintOrientation(){
+  let styleEl = document.getElementById('dynPageStyle');
+  if(!styleEl){ styleEl=document.createElement('style'); styleEl.id='dynPageStyle'; document.head.appendChild(styleEl); }
+  const o = ($('printOrientation') && $('printOrientation').value==='landscape') ? 'landscape' : 'portrait';
+  styleEl.textContent = `@page{ size:A4 ${o}; margin:1.5cm; }`;
+  document.body.setAttribute('data-print-orient', o);
+  document.body.setAttribute('data-print-cliche', ($('printClicheToggle') && $('printClicheToggle').checked===false) ? 'off' : 'on');
+}
+
+/* ===== Electronic signature (teacher, once per platform) ===== */
+let sigMode='draw', sigCtx=null, sigDrawing=false, sigHasInk=false;
+function mountTeacherSigSettings(){
+  const box=$('teacherSigMount'); if(!box)return;
+  box.innerHTML = teacherSig
+    ? `<div class="sigBlock"><img src="${teacherSig}" alt="توقيع"><button class="btn secondary" id="sigEditBtn" type="button">✏️ تعديل</button></div>`
+    : `<button class="btn gold" id="sigOpenBtn" type="button">✒️ توقيع</button>`;
+  const openBtn=$('sigOpenBtn'); if(openBtn) openBtn.addEventListener('click', openSigModal);
+  const editBtn=$('sigEditBtn'); if(editBtn) editBtn.addEventListener('click', openSigModal);
+}
+function renderSigBlocks(){
+  [$('teacherSigPrint1'), $('teacherSigPrint2')].forEach(el=>{
+    if(!el) return;
+    el.innerHTML = teacherSig
+      ? `<div>توقيع المعلم/ـة:</div><img src="${teacherSig}" alt="توقيع">`
+      : `<div>توقيع المعلم/ـة: <span class="sigLine"></span></div>`;
+  });
+}
+function openSigModal(){
+  $('sigModal').classList.add('show');
+  sigCtx = $('sigCanvas').getContext('2d');
+  sigCtx.lineWidth=2.4; sigCtx.lineCap='round'; sigCtx.lineJoin='round'; sigCtx.strokeStyle='#12203a';
+  sigCtx.clearRect(0,0,380,150);
+  sigHasInk=false;
+}
+function closeSigModal(){ $('sigModal').classList.remove('show'); }
+function setSigMode(mode){
+  sigMode=mode;
+  $('sigTabDraw').classList.toggle('active', mode==='draw');
+  $('sigTabType').classList.toggle('active', mode==='type');
+  $('sigDrawPane').style.display = mode==='draw' ? 'block':'none';
+  $('sigTypePane').style.display = mode==='type' ? 'block':'none';
+}
+function sigPointerPos(e, canvas){
+  const rect=canvas.getBoundingClientRect();
+  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+  return {x:(clientX-rect.left)*(canvas.width/rect.width), y:(clientY-rect.top)*(canvas.height/rect.height)};
+}
+function wireSigCanvas(){
+  const canvas=$('sigCanvas');
+  const start=e=>{sigDrawing=true;const p=sigPointerPos(e,canvas);sigCtx.beginPath();sigCtx.moveTo(p.x,p.y);e.preventDefault();};
+  const move=e=>{if(!sigDrawing)return;const p=sigPointerPos(e,canvas);sigCtx.lineTo(p.x,p.y);sigCtx.stroke();sigHasInk=true;e.preventDefault();};
+  const end=()=>{sigDrawing=false;};
+  canvas.addEventListener('mousedown',start);canvas.addEventListener('mousemove',move);window.addEventListener('mouseup',end);
+  canvas.addEventListener('touchstart',start,{passive:false});canvas.addEventListener('touchmove',move,{passive:false});canvas.addEventListener('touchend',end);
+}
+function cropCanvasToInk(canvas){
+  const ctx=canvas.getContext('2d');
+  const w=canvas.width,h=canvas.height;
+  const data=ctx.getImageData(0,0,w,h).data;
+  let minX=w,minY=h,maxX=0,maxY=0,found=false;
+  for(let y=0;y<h;y++){for(let x=0;x<w;x++){const a=data[(y*w+x)*4+3];if(a>10){found=true;if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y;}}}
+  if(!found) return canvas.toDataURL('image/png');
+  const pad=6; minX=Math.max(0,minX-pad);minY=Math.max(0,minY-pad);maxX=Math.min(w,maxX+pad);maxY=Math.min(h,maxY+pad);
+  const cw=maxX-minX,ch=maxY-minY;
+  const out=document.createElement('canvas'); out.width=cw; out.height=ch;
+  out.getContext('2d').drawImage(canvas,minX,minY,cw,ch,0,0,cw,ch);
+  return out.toDataURL('image/png');
+}
+function wireSignaturePad(){
+  wireSigCanvas();
+  $('sigTabDraw').addEventListener('click',()=>setSigMode('draw'));
+  $('sigTabType').addEventListener('click',()=>setSigMode('type'));
+  $('sigTypeInput').addEventListener('input',e=>{$('sigTypePreview').textContent=e.target.value;});
+  $('sigClearBtn').addEventListener('click',()=>{
+    if(sigMode==='draw'){sigCtx.clearRect(0,0,380,150);sigHasInk=false;}
+    else{$('sigTypeInput').value='';$('sigTypePreview').textContent='';}
+  });
+  $('sigCancelBtn').addEventListener('click', closeSigModal);
+  $('sigSaveBtn').addEventListener('click',()=>{
+    if(sigMode==='draw'){
+      if(!sigHasInk){toast('ارسم التوقيع أولًا');return;}
+      teacherSig = cropCanvasToInk($('sigCanvas'));
+    }else{
+      const name=$('sigTypeInput').value.trim();
+      if(!name){toast('اكتب الاسم أولًا');return;}
+      const c=document.createElement('canvas'); c.width=380; c.height=110;
+      const cx=c.getContext('2d'); cx.font="42px 'Segoe Script','Brush Script MT',cursive"; cx.fillStyle='#12203a'; cx.textBaseline='middle';
+      cx.fillText(name, 14, 55);
+      teacherSig = cropCanvasToInk(c);
+    }
+    mountTeacherSigSettings(); renderSigBlocks(); save(false); closeSigModal();
+    toast('تم حفظ التوقيع');
+  });
+}
+
+/* ===== Backup / restore ===== */
+function exportBackup(){
+  const raw = localStorage.getItem('studentFollowupNoor') || '{}';
+  const blob = new Blob([raw], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href=url; a.download='نسخة_احتياطية_كشف_متابعة_الطالب.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+}
+function importBackupFile(file){
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{
+      JSON.parse(e.target.result);
+      localStorage.setItem('studentFollowupNoor', e.target.result);
+      load(); ensureRows(); renderHead(); renderMaxEditor(); calculateAll(); renderBody(); renderSummary(); updateStats();
+      mountTeacherSigSettings(); renderSigBlocks(); renderPrintHeader(); applyPrintOrientation();
+      toast('تم استعادة النسخة الاحتياطية بنجاح');
+    }catch(err){ toast('تعذّرت قراءة الملف، تأكد أنه نسخة احتياطية صالحة'); }
+  };
+  reader.readAsText(file,'UTF-8');
+}
 function parseCSV(text){
   const lines=[];let row=[],cell='',q=false;
   for(let i=0;i<text.length;i++){const ch=text[i],nx=text[i+1];if(ch==='"'&&q&&nx==='"'){cell+='"';i++}else if(ch==='"'){q=!q}else if((ch===','||ch===';'||ch==='\t')&&!q){row.push(cell.trim());cell=''}else if((ch==='\n'||ch==='\r')&&!q){if(cell||row.length){row.push(cell.trim());lines.push(row)}row=[];cell='';if(ch==='\r'&&nx==='\n')i++}else cell+=ch} if(cell||row.length){row.push(cell.trim());lines.push(row)} return lines.filter(r=>r.some(x=>x));
@@ -307,11 +601,22 @@ function printCurrent(id){
   renderBody(); renderSummary();
   document.querySelectorAll('.section').forEach(s=>s.classList.remove('printMe'));
   $(id).classList.add('printMe');
+  renderPrintHeader(); applyPrintOrientation(); renderSigBlocks();
   window.print();
 }
 document.querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));tab.classList.add('active');document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));$(tab.dataset.tab).classList.add('active')}));
-$('addRowBtn').onclick=()=>{rows.push(blankRow(rows.length+1));renderBody();updateStats();save(false)};$('saveBtn').onclick=()=>save(true);$('toSummaryBtn').onclick=buildSummary;$('exportNoorBtn').onclick=exportToNoor;$('clearBtn').onclick=()=>{if(confirm('سيتم تفريغ بيانات الطلاب والدرجات فقط، هل أنت متأكد؟')){rows=[];summaryRows=[];ensureRows();renderBody();renderSummary();save(false);toast('تم تفريغ البيانات')}};$('importStudents').addEventListener('change',e=>{if(e.target.files[0])importStudentsFile(e.target.files[0])});['schoolName','subjectName','className','teacherName','termName'].forEach(id=>$(id).addEventListener('input',()=>save(false)));
+$('addRowBtn').onclick=()=>{rows.push(blankRow(rows.length+1));renderBody();updateStats();save(false)};$('saveBtn').onclick=()=>save(true);$('toSummaryBtn').onclick=buildSummary;$('exportNoorBtn').onclick=exportToNoor;$('clearBtn').onclick=()=>{if(confirm('سيتم تفريغ بيانات الطلاب والدرجات فقط، هل أنت متأكد؟')){rows=[];summaryRows=[];ensureRows();renderBody();renderSummary();save(false);toast('تم تفريغ البيانات')}};$('importStudents').addEventListener('change',e=>{if(e.target.files[0])importStudentsFile(e.target.files[0])});
+['schoolName','subjectName','className','teacherName','termName','regionName','yearName'].forEach(id=>$(id).addEventListener('input',()=>save(false)));
+$('clicheTheme').addEventListener('change',()=>save(false));
+$('printOrientation').addEventListener('change',()=>save(false));
+$('printClicheToggle').addEventListener('change',()=>save(false));
+$('btnExportBackup').addEventListener('click', exportBackup);
+$('btnImportBackup').addEventListener('click', ()=>$('restoreFile').click());
+$('restoreFile').addEventListener('change', e=>{const f=e.target.files[0]; e.target.value=''; if(f) importBackupFile(f);});
+window.addEventListener('beforeprint', ()=>{renderPrintHeader(); applyPrintOrientation(); renderSigBlocks();});
+wireSignaturePad();
 load();ensureRows();renderHead();renderMaxEditor();calculateAll();renderBody();renderSummary();updateStats();
+mountTeacherSigSettings();renderSigBlocks();renderPrintHeader();applyPrintOrientation();
 </script>
 </body>
 </html>
