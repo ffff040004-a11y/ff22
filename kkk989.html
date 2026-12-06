@@ -661,6 +661,78 @@ body {
   gap: 8px;
 }
 
+/* ===== إضافات: التاريخ + تصدير Word + النماذج الحسابية ===== */
+.btn-word { background: #1f6f43; color: #fff; }
+.btn-word:hover { background: #14532d; transform: translateY(-1px); }
+.btn-mini {
+  border: 1.5px solid var(--gold); background: #fffbef; color: var(--gold-dark);
+  border-radius: 8px; padding: 5px 12px; font-family: 'Tajawal', sans-serif;
+  font-weight: 700; font-size: 0.8rem; cursor: pointer; transition: all .2s;
+}
+.btn-mini:hover { background: var(--gold); color: var(--primary-dark); }
+.meta-badge span[contenteditable] {
+  outline: none; border-bottom: 1px dashed rgba(232,201,106,.8);
+  min-width: 56px; display: inline-block; cursor: text;
+}
+.meta-badge span[contenteditable]:focus { background: rgba(255,255,255,.15); border-radius: 4px; }
+
+.settings-attr { display: flex; align-items: center; gap: 10px; }
+.credit-box { display: flex; flex-direction: column; line-height: 1.35; text-align: center; }
+.credit-name { font-weight: 900; font-size: .9rem; color: var(--primary); }
+.credit-role { font-size: .7rem; color: var(--gold-dark); font-weight: 700; }
+.credit-link {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #fff !important; padding: 6px 14px; border-radius: 20px; font-size: .78rem;
+  box-shadow: 0 2px 8px rgba(26,58,92,.25); white-space: nowrap;
+}
+.credit-link:hover { background: linear-gradient(135deg, var(--gold-dark), var(--gold)); color: var(--primary-dark) !important; }
+
+#dateFab {
+  position: fixed; z-index: 9999; display: none; align-items: center; gap: 4px;
+  background: #fff; border: 1.5px solid var(--gold); border-radius: 10px;
+  padding: 3px 5px; box-shadow: 0 6px 20px rgba(0,0,0,.2);
+  font-family: 'Tajawal', sans-serif;
+}
+#dateFab button {
+  border: none; background: var(--primary); color: #fff; border-radius: 7px;
+  padding: 3px 10px; font-family: 'Tajawal', sans-serif; font-size: .75rem; font-weight: 700; cursor: pointer;
+}
+#dateFab .fab-pick { position: relative; width: 28px; height: 24px; text-align: center; font-size: 1rem; cursor: pointer; }
+#dateFab .fab-pick input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.date-field { background-image: none; }
+
+#toast {
+  position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--primary-dark); color: #fff; padding: 10px 22px; border-radius: 30px;
+  font-size: .9rem; font-weight: 700; opacity: 0; pointer-events: none; z-index: 10000;
+  transition: all .3s; border: 1.5px solid var(--gold);
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ----- نماذج الحساب ----- */
+.form-table input[type=number], .time-table input[type=number] {
+  width: 100%; border: none; background: transparent; font-family: 'Tajawal', sans-serif;
+  font-size: 0.82rem; color: var(--text); padding: 4px 6px; -moz-appearance: textfield;
+}
+.form-table input[type=number]:focus, .time-table input[type=number]:focus { outline: none; background: #fffbef; }
+.form-table input[type=number]::-webkit-inner-spin-button,
+.time-table input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.form-table input[type=checkbox] { accent-color: var(--primary); }
+.calc-chip {
+  display: inline-block; padding: 2px 12px; border-radius: 20px; background: #e6f4ec;
+  color: var(--success); font-weight: 800; font-size: .8rem;
+}
+.calc-chip.bad { background: #fdecea; color: var(--danger); }
+.sp-tools { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 14px; }
+.sp-rt.bad, td.bad { color: var(--danger); font-weight: 800; }
+.time-table .td-total { background: #fffbef; font-weight: 800; color: var(--primary); }
+.time-table .sp-name { text-align: right; min-width: 150px; }
+.spec-note { font-size: .78rem; color: var(--text-muted); margin: -4px 0 10px; }
+
+@media print {
+  #dateFab, #toast { display: none !important; }
+}
+
 /* ===== PRINT STYLES ===== */
 @media print {
   /* إخفاء كل شيء ما عدا النموذج المستهدف */
@@ -750,8 +822,8 @@ body {
       <div class="header-title-sub">المملكة العربية السعودية – وزارة التعليم | إدارة تقويم التحصيل المعرفي والمهاري</div>
     </div>
     <div class="header-meta">
-      <div class="meta-badge">إصدار<span>1447هـ</span></div>
-      <div class="meta-badge">النماذج<span>50 نموذجًا</span></div>
+      <div class="meta-badge">إصدار<span contenteditable="true" spellcheck="false" title="قابل للتعديل">1447هـ</span></div>
+      <div class="meta-badge">النماذج<span>52 نموذجًا</span></div>
     </div>
   </div>
   <div class="header-gold-line"></div>
@@ -769,7 +841,7 @@ body {
   </div>
   <div class="settings-group">
     <label>📅 العام الدراسي:</label>
-    <input type="text" class="settings-input" id="schoolYear" value="144 / 144هـ" style="width:110px" oninput="applyGlobalSettings()">
+    <input type="text" class="settings-input" id="schoolYear" value="1447 / 1448هـ" style="width:110px" oninput="applyGlobalSettings()">
   </div>
   <div class="settings-group">
     <label>📖 الفصل:</label>
@@ -783,9 +855,15 @@ body {
       <option>الأول</option><option>الثاني</option>
     </select>
   </div>
+  <div class="settings-group">
+    <label>🗓️ التاريخ (هجري):</label>
+    <input type="text" class="settings-input" id="globalDate" style="min-width:130px;width:135px" placeholder="يوم / شهر / سنة هـ" oninput="applyGlobalSettings()" title="قابل للتعديل، ويظهر في ترويسة كل نموذج">
+    <input type="date" class="settings-input" id="gregPick" style="min-width:0;width:125px" onchange="gregToGlobal(this)" title="اختر تاريخًا ميلاديًا ليتحوّل تلقائيًا إلى هجري">
+    <button type="button" class="btn-mini" onclick="setTodayGlobal()">اليوم</button>
+  </div>
   <div class="settings-divider"></div>
   <div class="settings-group">
-    <label>🖨️ اتجاه الطباعة:</label>
+    <label>🖨️ اتجاه الطباعة وWord:</label>
     <select class="settings-select" id="printOrientation">
       <option value="portrait">A4 عمودي</option>
       <option value="landscape">A4 أفقي</option>
@@ -797,9 +875,12 @@ body {
   <button class="btn-action btn-pdf" onclick="savePDF()">
     <span class="btn-icon">📄</span> حفظ PDF
   </button>
+  <button class="btn-action btn-word" onclick="exportWord()">
+    <span class="btn-icon">📝</span> تصدير Word
+  </button>
   <div class="settings-attr">
-    تصميم د/فواز &nbsp;|&nbsp;
-    <a href="https://t.me/TAqhjT3MFVE1Yzk0" target="_blank">تفضل للمزيد هنا 📲</a>
+    <div class="credit-box"><span class="credit-name">تصميم د/ فواز</span><span class="credit-role">مشرف تربوي</span></div>
+    <a class="credit-link" href="https://t.me/TAqhjT3MFVE1Yzk0" target="_blank">تفضل للمزيد هنا 📲</a>
   </div>
 </div>
 
@@ -857,6 +938,8 @@ body {
     <li class="nav-tab" onclick="showForm(48)">48 – تعديل درجة (بعد الإغلاق)</li>
     <li class="nav-tab" onclick="showForm(49)">49 – رصد درجة غائب بعذر</li>
     <li class="nav-tab" onclick="showForm(50)">50 – دفتر رصد الدرجات</li>
+    <li class="nav-tab" onclick="showForm(51)">51 – جدول المواصفات</li>
+    <li class="nav-tab" onclick="showForm(52)">52 – تقسيم الدرجات</li>
   </ul>
 </div>
 
@@ -874,7 +957,7 @@ body {
       </div>
     </div>
     <div style="background:#f0f7ff;border-radius:8px;padding:12px 16px;font-size:0.84rem;line-height:2;color:var(--primary-dark);">
-      💡 <strong>تعليمات الاستخدام:</strong> اختر النموذج من القائمة أعلاه، أو انقر على بطاقة النموذج أدناه. أدخل بيانات المدرسة في شريط الإعدادات ثم اطبع أو احفظ كـ PDF.
+      💡 <strong>تعليمات الاستخدام:</strong> اختر النموذج من القائمة أعلاه، أو انقر على بطاقة النموذج أدناه. أدخل بيانات المدرسة في شريط الإعدادات ثم اطبع أو احفظ كـ PDF أو صدّر النموذج إلى Word بزر «تصدير Word». التاريخ الهجري قابل للتعديل: اضغط على أي حقل تاريخ ليظهر زر «اليوم» واختيار التاريخ من التقويم.
     </div>
   </div>
 
@@ -943,6 +1026,12 @@ body {
     <div class="overview-card" onclick="showForm(49)"><div class="ov-num">49</div><div class="ov-name">طلب رصد درجة غائب بعذر</div></div>
     <div class="overview-card" onclick="showForm(50)"><div class="ov-num">50</div><div class="ov-name">دفتر رصد الدرجات النهائي</div></div>
   </div>
+
+  <div class="ov-group-title">📊 المواصفات وتوزيع الدرجات (نماذج 51–52)</div>
+  <div class="overview-grid">
+    <div class="overview-card" onclick="showForm(51)"><div class="ov-num">51</div><div class="ov-name">جدول مواصفات الاختبار (حساب تلقائي)</div></div>
+    <div class="overview-card" onclick="showForm(52)"><div class="ov-num">52</div><div class="ov-name">تقسيم الدرجات على مكوّنات المادة وجزئيات الاختبار</div></div>
+  </div>
 </div>
 
 <!-- ===== FORMS ===== -->
@@ -959,7 +1048,7 @@ body {
       <div class="letterhead-center"><div class="letterhead-emblem">🏛️</div></div>
       <div class="letterhead-left">
         <div class="lh-row"><span class="lh-label">مدرسة:</span><input class="lh-input g-school" type="text" placeholder="اسم المدرسة"></div>
-        <div class="lh-row"><span class="lh-label">العام الدراسي:</span><input class="lh-input g-year" type="text" placeholder="144/144هـ" style="width:90px"></div>
+        <div class="lh-row"><span class="lh-label">العام الدراسي:</span><input class="lh-input g-year" type="text" placeholder="1447/1448هـ" style="width:90px"></div>
         <div class="lh-row"><span class="lh-label">الفصل الدراسي:</span><input class="lh-input g-term" type="text" style="width:60px"></div>
         <div class="lh-row"><span class="lh-label">الدور:</span><input class="lh-input g-round" type="text" style="width:60px"></div>
       </div>
@@ -1329,16 +1418,16 @@ body {
           <tr><th>أصل الأسئلة</th><th>أصل الإجابة</th><th>أسئلة الطلاب</th></tr>
         </thead>
         <tbody id="f8-body">
-          <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /144هـ"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /144هـ"></td><td><input type="text"></td><td><input type="text"></td></tr>
-          <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /144هـ"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /144هـ"></td><td><input type="text"></td><td><input type="text"></td></tr>
-          <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /144هـ"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /144هـ"></td><td><input type="text"></td><td><input type="text"></td></tr>
-          <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /144هـ"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /144هـ"></td><td><input type="text"></td><td><input type="text"></td></tr>
-          <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /144هـ"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /144هـ"></td><td><input type="text"></td><td><input type="text"></td></tr>
-          <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /144هـ"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /144هـ"></td><td><input type="text"></td><td><input type="text"></td></tr>
-          <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /144هـ"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /144هـ"></td><td><input type="text"></td><td><input type="text"></td></tr>
-          <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /144هـ"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /144هـ"></td><td><input type="text"></td><td><input type="text"></td></tr>
-          <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /144هـ"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /144هـ"></td><td><input type="text"></td><td><input type="text"></td></tr>
-          <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /144هـ"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /144هـ"></td><td><input type="text"></td><td><input type="text"></td></tr>
+          <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /1447هـ"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /1447هـ"></td><td><input type="text"></td><td><input type="text"></td></tr>
+          <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /1447هـ"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /1447هـ"></td><td><input type="text"></td><td><input type="text"></td></tr>
+          <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /1447هـ"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /1447هـ"></td><td><input type="text"></td><td><input type="text"></td></tr>
+          <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /1447هـ"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /1447هـ"></td><td><input type="text"></td><td><input type="text"></td></tr>
+          <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /1447هـ"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /1447هـ"></td><td><input type="text"></td><td><input type="text"></td></tr>
+          <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /1447هـ"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /1447هـ"></td><td><input type="text"></td><td><input type="text"></td></tr>
+          <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /1447هـ"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /1447هـ"></td><td><input type="text"></td><td><input type="text"></td></tr>
+          <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /1447هـ"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /1447هـ"></td><td><input type="text"></td><td><input type="text"></td></tr>
+          <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /1447هـ"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /1447هـ"></td><td><input type="text"></td><td><input type="text"></td></tr>
+          <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /1447هـ"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /1447هـ"></td><td><input type="text"></td><td><input type="text"></td></tr>
         </tbody>
       </table>
     </div>
@@ -1361,7 +1450,7 @@ body {
     <div class="model-title-row"><span class="label">اسم النموذج</span><span class="value">البيانات الأولية لورقة الأسئلة</span><span class="label">رقم النموذج</span><span class="value">9</span></div>
     <table class="form-table" style="max-width:400px">
       <tbody>
-        <tr><td class="td-label">العام الدراسي</td><td><input type="text" class="g-year" placeholder="144 / 144هـ"></td></tr>
+        <tr><td class="td-label">العام الدراسي</td><td><input type="text" class="g-year" placeholder="1447 / 1448هـ"></td></tr>
         <tr><td class="td-label">الفصل الدراسي</td><td><input type="text" class="g-term"></td></tr>
         <tr><td class="td-label">الدور</td><td><input type="text" class="g-round"></td></tr>
         <tr><td class="td-label">الصف / المستوى</td><td><input type="text"></td></tr>
@@ -1428,15 +1517,15 @@ body {
           </tr>
         </thead>
         <tbody id="tbl10">
-          <tr><td class="day-cell">الأحد<br><input type="text" placeholder="/  /144هـ" style="width:80px;font-size:0.72rem;"></td><td class="day-cell">الأولى</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
+          <tr><td class="day-cell">الأحد<br><input type="text" placeholder="/  /1447هـ" style="width:80px;font-size:0.72rem;"></td><td class="day-cell">الأولى</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
           <tr><td></td><td class="day-cell">الثانية</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
-          <tr><td class="day-cell">الاثنين<br><input type="text" placeholder="/  /144هـ" style="width:80px;font-size:0.72rem;"></td><td class="day-cell">الأولى</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
+          <tr><td class="day-cell">الاثنين<br><input type="text" placeholder="/  /1447هـ" style="width:80px;font-size:0.72rem;"></td><td class="day-cell">الأولى</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
           <tr><td></td><td class="day-cell">الثانية</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
-          <tr><td class="day-cell">الثلاثاء<br><input type="text" placeholder="/  /144هـ" style="width:80px;font-size:0.72rem;"></td><td class="day-cell">الأولى</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
+          <tr><td class="day-cell">الثلاثاء<br><input type="text" placeholder="/  /1447هـ" style="width:80px;font-size:0.72rem;"></td><td class="day-cell">الأولى</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
           <tr><td></td><td class="day-cell">الثانية</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
-          <tr><td class="day-cell">الأربعاء<br><input type="text" placeholder="/  /144هـ" style="width:80px;font-size:0.72rem;"></td><td class="day-cell">الأولى</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
+          <tr><td class="day-cell">الأربعاء<br><input type="text" placeholder="/  /1447هـ" style="width:80px;font-size:0.72rem;"></td><td class="day-cell">الأولى</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
           <tr><td></td><td class="day-cell">الثانية</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
-          <tr><td class="day-cell">الخميس<br><input type="text" placeholder="/  /144هـ" style="width:80px;font-size:0.72rem;"></td><td class="day-cell">الأولى</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
+          <tr><td class="day-cell">الخميس<br><input type="text" placeholder="/  /1447هـ" style="width:80px;font-size:0.72rem;"></td><td class="day-cell">الأولى</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
           <tr><td></td><td class="day-cell">الثانية</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
         </tbody>
       </table>
@@ -1476,15 +1565,15 @@ body {
           <tr><th>من</th><th>إلى</th><th>المادة</th><th>من</th><th>إلى</th><th>المادة</th><th>من</th><th>إلى</th><th>المادة</th></tr>
         </thead>
         <tbody>
-          <tr><td class="day-cell">الأحد<br><input type="text" placeholder="/  /144هـ" style="width:80px;font-size:0.72rem;"></td><td class="day-cell">الأولى</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
+          <tr><td class="day-cell">الأحد<br><input type="text" placeholder="/  /1447هـ" style="width:80px;font-size:0.72rem;"></td><td class="day-cell">الأولى</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
           <tr><td></td><td class="day-cell">الثانية</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
-          <tr><td class="day-cell">الاثنين<br><input type="text" placeholder="/  /144هـ" style="width:80px;font-size:0.72rem;"></td><td class="day-cell">الأولى</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
+          <tr><td class="day-cell">الاثنين<br><input type="text" placeholder="/  /1447هـ" style="width:80px;font-size:0.72rem;"></td><td class="day-cell">الأولى</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
           <tr><td></td><td class="day-cell">الثانية</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
-          <tr><td class="day-cell">الثلاثاء<br><input type="text" placeholder="/  /144هـ" style="width:80px;font-size:0.72rem;"></td><td class="day-cell">الأولى</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
+          <tr><td class="day-cell">الثلاثاء<br><input type="text" placeholder="/  /1447هـ" style="width:80px;font-size:0.72rem;"></td><td class="day-cell">الأولى</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
           <tr><td></td><td class="day-cell">الثانية</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
-          <tr><td class="day-cell">الأربعاء<br><input type="text" placeholder="/  /144هـ" style="width:80px;font-size:0.72rem;"></td><td class="day-cell">الأولى</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
+          <tr><td class="day-cell">الأربعاء<br><input type="text" placeholder="/  /1447هـ" style="width:80px;font-size:0.72rem;"></td><td class="day-cell">الأولى</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
           <tr><td></td><td class="day-cell">الثانية</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
-          <tr><td class="day-cell">الخميس<br><input type="text" placeholder="/  /144هـ" style="width:80px;font-size:0.72rem;"></td><td class="day-cell">الأولى</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
+          <tr><td class="day-cell">الخميس<br><input type="text" placeholder="/  /1447هـ" style="width:80px;font-size:0.72rem;"></td><td class="day-cell">الأولى</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
           <tr><td></td><td class="day-cell">الثانية</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
         </tbody>
       </table>
@@ -1528,15 +1617,15 @@ body {
           <tr><th>من</th><th>إلى</th><th>المادة</th><th>من</th><th>إلى</th><th>المادة</th><th>من</th><th>إلى</th><th>المادة</th></tr>
         </thead>
         <tbody>
-          <tr><td class="day-cell">الأحد<br><input type="text" placeholder="/  /144هـ" style="width:80px;font-size:0.72rem;"></td><td class="day-cell">الأولى</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
+          <tr><td class="day-cell">الأحد<br><input type="text" placeholder="/  /1447هـ" style="width:80px;font-size:0.72rem;"></td><td class="day-cell">الأولى</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
           <tr><td></td><td class="day-cell">الثانية</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
-          <tr><td class="day-cell">الاثنين<br><input type="text" placeholder="/  /144هـ" style="width:80px;font-size:0.72rem;"></td><td class="day-cell">الأولى</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
+          <tr><td class="day-cell">الاثنين<br><input type="text" placeholder="/  /1447هـ" style="width:80px;font-size:0.72rem;"></td><td class="day-cell">الأولى</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
           <tr><td></td><td class="day-cell">الثانية</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
-          <tr><td class="day-cell">الثلاثاء<br><input type="text" placeholder="/  /144هـ" style="width:80px;font-size:0.72rem;"></td><td class="day-cell">الأولى</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
+          <tr><td class="day-cell">الثلاثاء<br><input type="text" placeholder="/  /1447هـ" style="width:80px;font-size:0.72rem;"></td><td class="day-cell">الأولى</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
           <tr><td></td><td class="day-cell">الثانية</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
-          <tr><td class="day-cell">الأربعاء<br><input type="text" placeholder="/  /144هـ" style="width:80px;font-size:0.72rem;"></td><td class="day-cell">الأولى</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
+          <tr><td class="day-cell">الأربعاء<br><input type="text" placeholder="/  /1447هـ" style="width:80px;font-size:0.72rem;"></td><td class="day-cell">الأولى</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
           <tr><td></td><td class="day-cell">الثانية</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
-          <tr><td class="day-cell">الخميس<br><input type="text" placeholder="/  /144هـ" style="width:80px;font-size:0.72rem;"></td><td class="day-cell">الأولى</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
+          <tr><td class="day-cell">الخميس<br><input type="text" placeholder="/  /1447هـ" style="width:80px;font-size:0.72rem;"></td><td class="day-cell">الأولى</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
           <tr><td></td><td class="day-cell">الثانية</td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td><td><input type="text"></td></tr>
         </tbody>
       </table>
@@ -1554,6 +1643,9 @@ body {
 <!-- FORMS 17-50: Additional forms generated dynamically -->
 
 </div><!-- /main-content -->
+
+<div id="dateFab" class="no-print"><button type="button" id="fabToday">اليوم</button><span class="fab-pick" title="اختيار من التقويم">📅<input type="date" id="fabDate" tabindex="-1"></span></div>
+<div id="toast" class="no-print"></div>
 
 <script>
 // ===== GLOBAL STATE =====
@@ -1715,7 +1807,7 @@ function generateRemainingForms() {
     <div class="sig-row sig-row-3">
       <div class="sig-box"><label>معلم المادة:</label><input type="text"></div>
       <div class="sig-box"><label>التوقيع:</label><input type="text"></div>
-      <div class="sig-box"><label>التاريخ:</label><input type="text" placeholder="/  /144هـ"></div>
+      <div class="sig-box"><label>التاريخ:</label><input type="text" placeholder="/  /1447هـ"></div>
     </div>
     <div style="font-size:0.8rem;color:var(--text-muted);margin-top:8px">▸ يُسلّم الإقرار لوكيل الشؤون التعليمية.</div>
   `);
@@ -1725,7 +1817,7 @@ function generateRemainingForms() {
     <table class="form-table">
       <thead><tr><th>م</th><th>اسم المعلم</th><th>التاريخ</th><th>توقيع المعلم</th><th>توقيع المستلم</th><th>ملاحظات</th></tr></thead>
       <tbody>
-        ${Array.from({length:20},(_,i)=>`<tr><td class="center">${i+1}</td><td><input type="text"></td><td><input type="text" placeholder="/  /144هـ"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>`).join('')}
+        ${Array.from({length:20},(_,i)=>`<tr><td class="center">${i+1}</td><td><input type="text"></td><td><input type="text" placeholder="/  /1447هـ"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>`).join('')}
       </tbody>
     </table>
   `);
@@ -1745,7 +1837,7 @@ function generateRemainingForms() {
         </div>
         <table class="form-table">
           <tbody>
-            ${e.fields.map(f=>`<tr><td class="td-label" style="width:35%">${f}</td><td><input type="text" ${f==='العام الدراسي'?'class="g-year" placeholder="144/144هـ"':''}${f==='الفصل الدراسي'?'class="g-term"':''}${f==='الدور'?'class="g-round"':''}></td></tr>`).join('')}
+            ${e.fields.map(f=>`<tr><td class="td-label" style="width:35%">${f}</td><td><input type="text" ${f==='العام الدراسي'?'class="g-year" placeholder="1447/1448هـ"':''}${f==='الفصل الدراسي'?'class="g-term"':''}${f==='الدور'?'class="g-round"':''}></td></tr>`).join('')}
             ${e.id===21?`<tr><td class="td-label">الفترة</td><td><input type="text"></td></tr><tr><td class="td-label">رقم اللجنة</td><td><input type="text"></td></tr><tr><td class="td-label">عدد طلبة اللجنة</td><td><input type="text"></td></tr>`:''}
           </tbody>
         </table>
@@ -1827,7 +1919,7 @@ function generateRemainingForms() {
   appendForm(25, 'كشف بأسماء الملاحظين اليومي', `
     <div class="sig-row sig-row-3" style="margin-bottom:12px">
       <div class="sig-box"><label>اليوم:</label><input type="text"></div>
-      <div class="sig-box"><label>التاريخ:</label><input type="text" placeholder="/  /144هـ"></div>
+      <div class="sig-box"><label>التاريخ:</label><input type="text" placeholder="/  /1447هـ"></div>
       <div class="sig-box"><label>الفترة:</label><input type="text"></div>
     </div>
     <table class="form-table">
@@ -1851,7 +1943,7 @@ function generateRemainingForms() {
 
   // Form 26: Substitute observer
   appendForm(26, 'محضر دخول معلم ملاحظ بديل', `
-    <div class="info-box">إنه في يوم: <input type="text" style="border:none;border-bottom:1px solid #88a;min-width:100px;font-family:Tajawal;"> وتاريخ: <input type="text" style="border:none;border-bottom:1px solid #88a;width:80px;font-family:Tajawal;" placeholder="/  /144هـ"> الفترة: <input type="text" style="border:none;border-bottom:1px solid #88a;min-width:80px;font-family:Tajawal;"> تم تأمين:</div>
+    <div class="info-box">إنه في يوم: <input type="text" style="border:none;border-bottom:1px solid #88a;min-width:100px;font-family:Tajawal;"> وتاريخ: <input type="text" style="border:none;border-bottom:1px solid #88a;width:80px;font-family:Tajawal;" placeholder="/  /1447هـ"> الفترة: <input type="text" style="border:none;border-bottom:1px solid #88a;min-width:80px;font-family:Tajawal;"> تم تأمين:</div>
     <table class="form-table" style="max-width:550px">
       <tbody>
         <tr><td class="td-label">الملاحظ (احتياط) /</td><td><input type="text"></td></tr>
@@ -1880,7 +1972,7 @@ function generateRemainingForms() {
     <div class="section-divider"><span>الفترة ${p===1?'الأولى':'الثانية'}</span></div>
     <table class="form-table" style="max-width:600px">
       <tbody>
-        <tr><td class="td-label">اليوم</td><td><input type="text"></td><td class="td-label">التاريخ</td><td><input type="text" placeholder="/  /144هـ"></td><td class="td-label">المادة</td><td><input type="text"></td></tr>
+        <tr><td class="td-label">اليوم</td><td><input type="text"></td><td class="td-label">التاريخ</td><td><input type="text" placeholder="/  /1447هـ"></td><td class="td-label">المادة</td><td><input type="text"></td></tr>
         <tr><td class="td-label">الصف / المستوى</td><td><input type="text"></td><td class="td-label">الفترة</td><td class="td-label">${p===1?'الأولى':'الثانية'}</td><td class="td-label">حالة المظروف</td><td>
           <label class="radio-item" style="display:inline-flex"><input type="radio" name="env_${p}"> سليم</label>
           <label class="radio-item" style="display:inline-flex"><input type="radio" name="env_${p}"> غير سليم</label>
@@ -1908,7 +2000,7 @@ function generateRemainingForms() {
     appendForm(f.id, f.title, `
       <table class="form-table" style="max-width:500px">
         <tbody>
-          <tr><td class="td-label">اليوم</td><td><input type="text"></td><td class="td-label">التاريخ</td><td><input type="text" placeholder="/  /144هـ"></td></tr>
+          <tr><td class="td-label">اليوم</td><td><input type="text"></td><td class="td-label">التاريخ</td><td><input type="text" placeholder="/  /1447هـ"></td></tr>
           ${f.extra?`<tr><td class="td-label">المادة</td><td><input type="text"></td><td class="td-label">الصف / المستوى</td><td><input type="text"></td></tr>`:''}
         </tbody>
       </table>
@@ -1943,7 +2035,7 @@ function generateRemainingForms() {
       <tbody>
         <tr><td class="td-label">اسم الطالب</td><td colspan="3"><input type="text"></td></tr>
         <tr><td class="td-label">الصف / المستوى</td><td><input type="text"></td><td class="td-label">المسار</td><td><input type="text"></td></tr>
-        <tr><td class="td-label">اليوم</td><td><input type="text"></td><td class="td-label">التاريخ</td><td><input type="text" placeholder="/  /144هـ"></td></tr>
+        <tr><td class="td-label">اليوم</td><td><input type="text"></td><td class="td-label">التاريخ</td><td><input type="text" placeholder="/  /1447هـ"></td></tr>
         <tr><td class="td-label">الفترة</td><td><input type="text"></td><td class="td-label">المادة</td><td><input type="text"></td></tr>
         <tr><td class="td-label">وقت بدء الاختبار</td><td><input type="text"></td><td class="td-label">وقت حضور الطالب</td><td><input type="text"></td></tr>
         <tr><td class="td-label">مقدار التأخر</td><td colspan="3"><input type="text"></td></tr>
@@ -1968,7 +2060,7 @@ function generateRemainingForms() {
         <tr><td class="td-label">اسم الطالب</td><td colspan="3"><input type="text"></td></tr>
         <tr><td class="td-label">رقم الهوية</td><td><input type="text"></td><td class="td-label">عدد مرات التأخير</td><td><input type="text"></td></tr>
         <tr><td class="td-label">الصف / المستوى</td><td><input type="text"></td><td class="td-label">المسار</td><td><input type="text"></td></tr>
-        <tr><td class="td-label">اليوم</td><td><input type="text"></td><td class="td-label">التاريخ</td><td><input type="text" placeholder="/  /144هـ"></td></tr>
+        <tr><td class="td-label">اليوم</td><td><input type="text"></td><td class="td-label">التاريخ</td><td><input type="text" placeholder="/  /1447هـ"></td></tr>
         <tr><td class="td-label">الفترة</td><td><input type="text"></td><td class="td-label">المادة</td><td><input type="text"></td></tr>
         <tr><td class="td-label">وقت بدء الاختبار</td><td><input type="text"></td><td class="td-label">وقت حضور الطالب</td><td><input type="text"></td></tr>
         <tr><td class="td-label">مقدار التأخر</td><td><input type="text"></td><td class="td-label">توقيع الطالب</td><td><input type="text"></td></tr>
@@ -1986,7 +2078,7 @@ function generateRemainingForms() {
     <div class="sig-row sig-row-3" style="margin-top:10px">
       <div class="sig-box"><label>رئيس لجنة التحكم – الاسم:</label><input type="text"><label>التوقيع:</label><input type="text"></div>
       <div class="sig-box"><label>اعتماد مدير المدرسة – الاسم:</label><input type="text"><label>التوقيع:</label><input type="text"></div>
-      <div class="sig-box"><label>التاريخ:</label><input type="text" placeholder="/  /144هـ"></div>
+      <div class="sig-box"><label>التاريخ:</label><input type="text" placeholder="/  /1447هـ"></div>
     </div>
     <div class="sig-row" style="margin-top:8px">
       <div class="sig-box"><label>توقيع الطالب بالعلم:</label><input type="text"></div>
@@ -1999,7 +2091,7 @@ function generateRemainingForms() {
   appendForm(34, 'محضر مخالفة الأنظمة والتعليمات', `
     <table class="form-table" style="max-width:500px">
       <tbody>
-        <tr><td class="td-label">اليوم</td><td><input type="text"></td><td class="td-label">التاريخ</td><td><input type="text" placeholder="/  /144هـ"></td></tr>
+        <tr><td class="td-label">اليوم</td><td><input type="text"></td><td class="td-label">التاريخ</td><td><input type="text" placeholder="/  /1447هـ"></td></tr>
         <tr><td class="td-label">الفترة</td><td><input type="text"></td><td class="td-label">المادة</td><td><input type="text"></td></tr>
         <tr><td class="td-label">اسم الطالب</td><td><input type="text"></td><td class="td-label">رقم الجلوس</td><td><input type="text"></td></tr>
         <tr><td class="td-label">الصف / المستوى</td><td><input type="text"></td><td class="td-label">التوقيع</td><td><input type="text"></td></tr>
@@ -2036,7 +2128,7 @@ function generateRemainingForms() {
     <table class="form-table" style="max-width:500px">
       <tbody>
         <tr><td class="td-label">اسم الطالب</td><td><input type="text"></td><td class="td-label">رقم الجلوس</td><td><input type="text"></td></tr>
-        <tr><td class="td-label">اليوم</td><td><input type="text"></td><td class="td-label">التاريخ</td><td><input type="text" placeholder="/  /144هـ"></td></tr>
+        <tr><td class="td-label">اليوم</td><td><input type="text"></td><td class="td-label">التاريخ</td><td><input type="text" placeholder="/  /1447هـ"></td></tr>
         <tr><td class="td-label">الفترة</td><td><input type="text"></td><td class="td-label">اللجنة</td><td><input type="text"></td></tr>
         <tr><td class="td-label">المادة</td><td><input type="text"></td><td class="td-label">الصف / المستوى</td><td><input type="text"></td></tr>
       </tbody>
@@ -2058,7 +2150,7 @@ function generateRemainingForms() {
   appendForm(36, 'كشف الغياب اليومي للطلبة أيام الاختبارات', `
     <div class="sig-row" style="margin-bottom:12px">
       <div class="sig-box"><label>اليوم:</label><input type="text"></div>
-      <div class="sig-box"><label>التاريخ:</label><input type="text" placeholder="/  /144هـ"></div>
+      <div class="sig-box"><label>التاريخ:</label><input type="text" placeholder="/  /1447هـ"></div>
     </div>
     <table class="form-table">
       <thead><tr><th>الصف / المستوى</th><th>المسار</th><th>عدد المتقدمين</th><th>عدد الغائبين</th><th>اسم الطالب</th><th>رقم الجلوس</th><th>الفترة</th><th>المادة</th></tr></thead>
@@ -2095,7 +2187,7 @@ function generateRemainingForms() {
       <div class="sig-box"><label>رقم اللجنة:</label><input type="text"></div>
       <div class="sig-box"><label>الصف / المستوى:</label><input type="text"></div>
     </div>
-    <div class="info-box">الأسبوع من: <input type="text" style="border:none;border-bottom:1px solid #88a;width:80px;font-family:Tajawal;" placeholder="/  /144هـ"> إلى: <input type="text" style="border:none;border-bottom:1px solid #88a;width:80px;font-family:Tajawal;" placeholder="/  /144هـ"></div>
+    <div class="info-box">الأسبوع من: <input type="text" style="border:none;border-bottom:1px solid #88a;width:80px;font-family:Tajawal;" placeholder="/  /1447هـ"> إلى: <input type="text" style="border:none;border-bottom:1px solid #88a;width:80px;font-family:Tajawal;" placeholder="/  /1447هـ"></div>
     <div class="time-table-wrap">
     <table class="time-table">
       <thead>
@@ -2116,7 +2208,7 @@ function generateRemainingForms() {
     <div class="sig-row sig-row-3" style="margin-bottom:12px">
       <div class="sig-box"><label>الصف / المستوى:</label><input type="text"></div>
       <div class="sig-box"><label>المادة:</label><input type="text"></div>
-      <div class="sig-box"><label>اليوم / التاريخ:</label><input type="text" placeholder="/  /144هـ"></div>
+      <div class="sig-box"><label>اليوم / التاريخ:</label><input type="text" placeholder="/  /1447هـ"></div>
     </div>
     <table class="form-table">
       <thead><tr><th>م</th><th>رقم اللجنة</th><th>المتقدمون</th><th>الحاضرون</th><th>الغائبون</th><th>المجموع</th><th>عدد المحاضر</th><th>الملاحظات</th></tr></thead>
@@ -2140,14 +2232,14 @@ function generateRemainingForms() {
       </div>
       <table class="form-table">
         <tbody>
-          <tr><td class="td-label">العام الدراسي</td><td><input type="text" class="g-year" placeholder="144/144هـ"></td></tr>
+          <tr><td class="td-label">العام الدراسي</td><td><input type="text" class="g-year" placeholder="1447/1448هـ"></td></tr>
           <tr><td class="td-label">الفصل الدراسي</td><td><input type="text" class="g-term"></td></tr>
           <tr><td class="td-label">الدور</td><td><input type="text" class="g-round"></td></tr>
           <tr><td class="td-label">المادة</td><td><input type="text"></td></tr>
           <tr><td class="td-label">الصف / المستوى</td><td><input type="text"></td></tr>
           <tr><td class="td-label">المسار</td><td><input type="text"></td></tr>
           <tr><td class="td-label">اليوم</td><td><input type="text"></td></tr>
-          <tr><td class="td-label">التاريخ</td><td><input type="text" placeholder="/  /144هـ"></td></tr>
+          <tr><td class="td-label">التاريخ</td><td><input type="text" placeholder="/  /1447هـ"></td></tr>
           <tr><td class="td-label">الفترة</td><td><input type="text"></td></tr>
           <tr><td class="td-label">عدد ظروف المادة</td><td><input type="text"></td></tr>
           <tr><td class="td-label">ظرف المادة رقم</td><td><input type="text"></td></tr>
@@ -2218,7 +2310,7 @@ function generateRemainingForms() {
   // Forms 43-44: Error records
   [{id:43,title:'محضر اكتشاف خطأ في الأسئلة'},{id:44,title:'محضر اكتشاف خطأ في الإجابة النموذجية'}].forEach(f=>{
     appendForm(f.id, f.title, `
-      <div class="info-box">إنه في يوم: <input type="text" style="border:none;border-bottom:1px solid #88a;min-width:100px;font-family:Tajawal;"> الموافق <input type="text" style="border:none;border-bottom:1px solid #88a;width:80px;font-family:Tajawal;" placeholder="/  /144هـ"> 
+      <div class="info-box">إنه في يوم: <input type="text" style="border:none;border-bottom:1px solid #88a;min-width:100px;font-family:Tajawal;"> الموافق <input type="text" style="border:none;border-bottom:1px solid #88a;width:80px;font-family:Tajawal;" placeholder="/  /1447هـ"> 
       تم اكتشاف خطأ في أسئلة مادة: <input type="text" style="border:none;border-bottom:1px solid #88a;min-width:100px;font-family:Tajawal;">
       للصف / المستوى: <input type="text" style="border:none;border-bottom:1px solid #88a;min-width:80px;font-family:Tajawal;">
       المسار: <input type="text" style="border:none;border-bottom:1px solid #88a;min-width:80px;font-family:Tajawal;"></div>
@@ -2276,7 +2368,7 @@ function generateRemainingForms() {
       <tbody>
         <tr><td class="td-label">اسم الطالب</td><td><input type="text"></td><td class="td-label">رقم الهوية</td><td><input type="text"></td></tr>
         <tr><td class="td-label">الصف / المستوى</td><td colspan="3"><input type="text"></td></tr>
-        <tr><td class="td-label">اسم مقدم الطلب</td><td><input type="text"></td><td class="td-label">تاريخ الطلب</td><td><input type="text" placeholder="/  /144هـ"></td></tr>
+        <tr><td class="td-label">اسم مقدم الطلب</td><td><input type="text"></td><td class="td-label">تاريخ الطلب</td><td><input type="text" placeholder="/  /1447هـ"></td></tr>
       </tbody>
     </table>
     <div class="info-box">آمل التكرم بمراجعة أوراق الطالب المذكور أعلاه حسب المواد الموضحة في الجدول أدناه وتسجيل نتيجة المراجعة.</div>
@@ -2311,7 +2403,7 @@ function generateRemainingForms() {
     </table>
     <div class="sig-row" style="margin-top:10px">
       <div class="sig-box"><label>الاسم:</label><input type="text"><label>التوقيع:</label><input type="text"></div>
-      <div class="sig-box"><label>التاريخ:</label><input type="text" placeholder="/  /144هـ"></div>
+      <div class="sig-box"><label>التاريخ:</label><input type="text" placeholder="/  /1447هـ"></div>
     </div>
     <div class="section-divider"><span>رأي مدير المدرسة</span></div>
     <div class="radio-group" style="margin-bottom:10px">
@@ -2321,7 +2413,7 @@ function generateRemainingForms() {
     <div class="sig-row">
       <div class="sig-box"><label>الاسم:</label><input type="text"></div>
       <div class="sig-box"><label>التوقيع:</label><input type="text"></div>
-      <div class="sig-box"><label>التاريخ:</label><input type="text" placeholder="/  /144هـ"></div>
+      <div class="sig-box"><label>التاريخ:</label><input type="text" placeholder="/  /1447هـ"></div>
     </div>
   `);
 
@@ -2362,7 +2454,7 @@ function generateRemainingForms() {
     <div class="sig-row" style="margin-bottom:12px">
       <div class="sig-box"><label>اسم مدير المدرسة:</label><input type="text"></div>
       <div class="sig-box"><label>التوقيع:</label><input type="text"></div>
-      <div class="sig-box"><label>التاريخ:</label><input type="text" placeholder="/  /144هـ"></div>
+      <div class="sig-box"><label>التاريخ:</label><input type="text" placeholder="/  /1447هـ"></div>
     </div>
     <table class="form-table">
       <thead><tr><th>اسم الطالب (رباعياً)</th><th>رقم الهوية</th><th>الصف</th><th>المواد</th><th>الدرجة المستحقة</th></tr></thead>
@@ -2384,7 +2476,7 @@ function generateRemainingForms() {
     </div>
     <table class="form-table" style="max-width:400px">
       <tbody>
-        <tr><td class="td-label">العام الدراسي</td><td><input type="text" class="g-year" placeholder="144/144هـ"></td></tr>
+        <tr><td class="td-label">العام الدراسي</td><td><input type="text" class="g-year" placeholder="1447/1448هـ"></td></tr>
         <tr><td class="td-label">الدور</td><td><input type="text" placeholder="الأول والثاني"></td></tr>
         <tr><td class="td-label">الصف / المستوى</td><td><input type="text"></td></tr>
         <tr><td class="td-label">المسار</td><td><input type="text"></td></tr>
@@ -2403,6 +2495,7 @@ function generateRemainingForms() {
       <div class="sig-box"><label>التوقيع + الختم:</label><input type="text"></div>
     </div>
   `);
+  buildSpecForms();
 }
 
 function lhHTML(id) {
@@ -2441,7 +2534,7 @@ function buildStudentList(id) {
   return `<table class="form-table">
     <thead><tr><th>م</th><th>اسم الطالب</th><th>الصف / المستوى</th><th>المسار</th><th>اليوم</th><th>التاريخ</th><th>الفترة</th><th>المادة</th><th>مقدار التأخر</th><th>إيضاحات</th></tr></thead>
     <tbody>
-      ${Array.from({length:15},(_,i)=>`<tr><td class="center">${i+1}</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /144هـ"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>`).join('')}
+      ${Array.from({length:15},(_,i)=>`<tr><td class="center">${i+1}</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text" placeholder="/  /1447هـ"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>`).join('')}
     </tbody>
   </table>`;
 }
@@ -2475,6 +2568,8 @@ function applyGlobalSettings() {
   document.querySelectorAll('.g-year').forEach(el => { if (!el._touched) el.value = year; });
   document.querySelectorAll('.g-term').forEach(el => { if (!el._touched) el.value = term; });
   document.querySelectorAll('.g-round').forEach(el => { if (!el._touched) el.value = round; });
+  const gd = document.getElementById('globalDate');
+  if (gd) document.querySelectorAll('.g-date').forEach(el => { if (!el._touched) el.value = gd.value; });
   if (org) {
     document.querySelectorAll('.g-org').forEach(el => { if (!el._touched) el.value = org; });
   }
@@ -2519,14 +2614,831 @@ function savePDF() {
   printCurrentForm();
 }
 
+// =====================================================================
+// التاريخ الهجري (أم القرى) القابل للتعديل
+// =====================================================================
+function hijriFromDate(d) {
+  try {
+    const parts = new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura-nu-latn',
+      { day: 'numeric', month: 'numeric', year: 'numeric' }).formatToParts(d);
+    const g = t => (parts.find(p => p.type === t) || {}).value;
+    return `${g('day')} / ${g('month')} / ${g('year')}هـ`;
+  } catch (e) { return ''; }
+}
+function todayHijri() { return hijriFromDate(new Date()); }
+function gregToHijri(v) {
+  if (!v) return '';
+  const a = v.split('-').map(Number);
+  return hijriFromDate(new Date(a[0], a[1] - 1, a[2], 12));
+}
+function resetTouchedDates() { document.querySelectorAll('.g-date').forEach(e => { e._touched = false; }); }
+function setTodayGlobal() {
+  document.getElementById('globalDate').value = todayHijri();
+  resetTouchedDates(); applyGlobalSettings();
+}
+function gregToGlobal(inp) {
+  const h = gregToHijri(inp.value);
+  if (h) { document.getElementById('globalDate').value = h; resetTouchedDates(); applyGlobalSettings(); }
+  inp.value = '';
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+function initDates() {
+  // صف "التاريخ" في ترويسة كل نموذج
+  document.querySelectorAll('.letterhead-left').forEach(l => {
+    if (l.querySelector('.g-date')) return;
+    const r = document.createElement('div');
+    r.className = 'lh-row';
+    r.innerHTML = '<span class="lh-label">التاريخ:</span><input class="lh-input g-date date-field" type="text" placeholder="/  /1447هـ" style="width:110px">';
+    l.appendChild(r);
+  });
+  // كل حقول التاريخ المعروفة بنمط "/  /1447هـ"
+  document.querySelectorAll('input[type=text]').forEach(i => {
+    if (/^\/\s*\//.test(i.getAttribute('placeholder') || '')) i.classList.add('date-field');
+  });
+  document.getElementById('globalDate').value = todayHijri();
+
+  // زر التاريخ العائم (اليوم / اختيار من التقويم)
+  const fab = document.getElementById('dateFab');
+  const pick = document.getElementById('fabDate');
+  const todayBtn = document.getElementById('fabToday');
+  let target = null, hover = false, hideT = null;
+  const place = () => {
+    if (!target) return;
+    const r = target.getBoundingClientRect();
+    fab.style.display = 'flex';
+    const w = fab.offsetWidth;
+    fab.style.top = (r.bottom + 4) + 'px';
+    fab.style.left = Math.max(4, Math.min(window.innerWidth - w - 4, r.left)) + 'px';
+  };
+  const hide = () => {
+    clearTimeout(hideT);
+    hideT = setTimeout(() => {
+      if (!hover && document.activeElement !== pick && document.activeElement !== target) {
+        fab.style.display = 'none'; target = null;
+      }
+    }, 220);
+  };
+  const fill = v => {
+    if (!target || !v) return;
+    target.value = v; target._touched = true;
+    target.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+  document.addEventListener('focusin', e => {
+    const t = e.target;
+    if (t.matches && t.matches('input.date-field')) { clearTimeout(hideT); target = t; place(); }
+    else if (t !== pick && !fab.contains(t)) { hide(); }
+  });
+  document.addEventListener('focusout', () => { hide(); });
+  fab.addEventListener('mouseenter', () => { hover = true; });
+  fab.addEventListener('mouseleave', () => { hover = false; hide(); });
+  todayBtn.addEventListener('mousedown', e => e.preventDefault());
+  todayBtn.addEventListener('click', () => fill(todayHijri()));
+  pick.addEventListener('click', () => { try { pick.showPicker(); } catch (_) {} });
+  pick.addEventListener('change', () => { fill(gregToHijri(pick.value)); pick.value = ''; });
+  window.addEventListener('scroll', place, true);
+  window.addEventListener('resize', place);
+  // نقرتان على حقل تاريخ فارغ = تاريخ اليوم
+  document.addEventListener('dblclick', e => {
+    const t = e.target;
+    if (t.matches && t.matches('input.date-field') && !t.value) {
+      target = t; fill(todayHijri());
+    }
+  });
+}
+
+// =====================================================================
+// دوال مساعدة للحساب
+// =====================================================================
+function nnum(v) { const x = parseFloat(v); return isNaN(x) ? 0 : x; }
+function fmtN(x) { return (Math.round(x * 100) / 100).toString(); }
+// توزيع مجموع على أوزان بطريقة أكبر باقٍ، بدقة معينة (1 أو 0.5)
+function specDistribute(total, weights, prec) {
+  const n = weights.length;
+  const sw = weights.reduce((a, b) => a + b, 0);
+  const units = Math.round(total / prec);
+  if (!(sw > 0) || units <= 0) return weights.map(() => 0);
+  const raw = weights.map(w => units * w / sw);
+  const fl = raw.map(Math.floor);
+  let rem = units - fl.reduce((a, b) => a + b, 0);
+  const order = raw.map((r, i) => [r - fl[i], i]).filter(p => weights[p[1]] > 0)
+    .sort((a, b) => b[0] - a[0] || a[1] - b[1]);
+  for (let k = 0; k < rem && order.length; k++) fl[order[k % order.length][1]]++;
+  return fl.map(v => +(v * prec).toFixed(2));
+}
+const ARABIC_ORD = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن', 'التاسع', 'العاشر', 'الحادي عشر', 'الثاني عشر'];
+
+// =====================================================================
+// نموذج 51: جدول مواصفات الاختبار
+// =====================================================================
+function specRowHTML(n) {
+  return `<tr><td class="day-cell">${n}</td>
+    <td><input type="text" class="sp-name"></td>
+    <td><input type="number" class="sp-ses" min="0" step="1"></td>
+    <td class="sp-w">—</td>
+    <td><input type="number" class="sp-mk" min="0" step="0.5"></td>
+    ${[0, 1, 2, 3].map(l => `<td><input type="number" class="sp-c" data-l="${l}" min="0" step="0.5"></td>`).join('')}
+    <td class="sp-rt">—</td>
+    <td><input type="number" class="sp-qn" min="0" step="1"></td>
+    <td><input type="text" class="sp-qs" placeholder="1 - 3"></td></tr>`;
+}
+
+function specRecalc(redistribute) {
+  const q = s => document.querySelector(s);
+  if (!q('#sp-body')) return;
+  const T = nnum(q('#sp-total').value);
+  const prec = nnum(q('#sp-prec').value) || 1;
+  const auto = q('#sp-auto').checked;
+  const pcts = [...document.querySelectorAll('.sp-lv-pct')].map(i => nnum(i.value));
+  const names = [...document.querySelectorAll('.sp-lv-name')].map(i => i.value || '—');
+  document.querySelectorAll('.sp-lvh').forEach((th, i) => { th.textContent = names[i]; });
+  const rows = [...document.querySelectorAll('#sp-body tr')];
+  const ses = rows.map(r => nnum(r.querySelector('.sp-ses').value));
+  const sSum = ses.reduce((a, b) => a + b, 0);
+
+  if (redistribute && auto) {
+    const mk = specDistribute(T, ses, prec);
+    rows.forEach((r, i) => {
+      const has = ses[i] > 0;
+      r.querySelector('.sp-mk').value = has ? fmtN(mk[i]) : '';
+      const cells = has ? specDistribute(mk[i], pcts, prec) : [0, 0, 0, 0];
+      r.querySelectorAll('.sp-c').forEach((c, l) => { c.value = has ? fmtN(cells[l]) : ''; });
+    });
+  }
+
+  let tMk = 0, tQ = 0; const tL = [0, 0, 0, 0]; let badRows = 0;
+  rows.forEach((r, i) => {
+    const mk = nnum(r.querySelector('.sp-mk').value);
+    tMk += mk;
+    const cs = [...r.querySelectorAll('.sp-c')].map(c => nnum(c.value));
+    cs.forEach((v, l) => { tL[l] += v; });
+    const rs = cs.reduce((a, b) => a + b, 0);
+    const rt = r.querySelector('.sp-rt');
+    const bad = mk > 0 && Math.abs(rs - mk) > 1e-9;
+    if (bad) badRows++;
+    rt.textContent = (rs || mk) ? fmtN(rs) : '—';
+    rt.className = 'sp-rt' + (bad ? ' bad' : '');
+    r.querySelector('.sp-w').textContent = (sSum > 0 && ses[i] > 0) ? fmtN(ses[i] / sSum * 100) + '%' : '—';
+    tQ += nnum(r.querySelector('.sp-qn').value);
+  });
+  const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+  set('sp-t-ses', fmtN(sSum)); set('sp-t-w', sSum > 0 ? '100%' : '0%');
+  set('sp-t-mk', fmtN(tMk)); set('sp-t-qn', fmtN(tQ));
+  tL.forEach((v, l) => { set('sp-t-l' + l, fmtN(v)); set('sp-g-l' + l, fmtN(T * pcts[l] / 100)); });
+  set('sp-t-all', fmtN(tL.reduce((a, b) => a + b, 0)));
+  set('sp-g-mk', fmtN(T)); set('sp-g-all', fmtN(T));
+
+  const pSum = pcts.reduce((a, b) => a + b, 0);
+  const chip = document.getElementById('sp-pct-sum');
+  chip.textContent = fmtN(pSum) + '%';
+  chip.className = 'calc-chip' + (Math.abs(pSum - 100) > 1e-9 ? ' bad' : '');
+
+  const msgs = [];
+  if (Math.abs(pSum - 100) > 1e-9) msgs.push(`مجموع نسب المستويات المعرفية ${fmtN(pSum)}٪ والمطلوب 100٪.`);
+  if (sSum <= 0) msgs.push('أدخل عدد الحصص لكل موضوع ليُحسب الوزن النسبي والتوزيع تلقائيًا.');
+  else if (Math.abs(tMk - T) > 1e-9) msgs.push(`مجموع درجات المواضيع ${fmtN(tMk)} والدرجة الكلية ${fmtN(T)}.`);
+  if (badRows) msgs.push(`في ${badRows} صف/صفوف لا يساوي مجموع المستويات درجة الموضوع.`);
+  const box = document.getElementById('sp-status');
+  if (msgs.length) { box.className = 'warn-box no-print'; box.innerHTML = '⚠️ ' + msgs.join(' ← '); }
+  else {
+    box.className = 'info-box no-print';
+    box.innerHTML = `✔ الجدول متّسق: مجموع الدرجات ${fmtN(tMk)} من ${fmtN(T)}، ونسب المستويات 100٪. الفرق الطفيف عن المستهدف في أعمدة المستويات سببه جبر الكسور إلى ${prec === 1 ? 'درجات كاملة' : 'أنصاف درجات'}.`;
+  }
+}
+function addSpecRow() {
+  const b = document.getElementById('sp-body');
+  b.insertAdjacentHTML('beforeend', specRowHTML(b.rows.length + 1));
+  specRecalc(false);
+}
+function delSpecRow() {
+  const b = document.getElementById('sp-body');
+  if (b.rows.length > 1) b.deleteRow(b.rows.length - 1);
+  specRecalc(true);
+}
+function clearSpec() {
+  document.querySelectorAll('#sp-body input').forEach(i => { i.value = ''; });
+  specRecalc(false);
+}
+
+// =====================================================================
+// نموذج 52: تقسيم الدرجات على مكوّنات المادة وجزئيات الاختبار
+// =====================================================================
+const DG_TYPES = ['اختيار من متعدد', 'صح وخطأ', 'أكمل الفراغ', 'مزاوجة', 'إجابة قصيرة', 'مقالي', 'مسألة / تطبيق', 'ترتيب', 'أخرى'];
+function dgRowHTML(n) {
+  return `<tr><td class="center td-label">${n}</td>
+    <td><input type="text" class="dg-pn" value="السؤال ${ARABIC_ORD[n - 1] || n}"></td>
+    <td><select class="dg-ty"><option value=""></option>${DG_TYPES.map(t => `<option>${t}</option>`).join('')}</select></td>
+    <td><input type="number" class="dg-n" min="0" step="1"></td>
+    <td><input type="number" class="dg-m" min="0" step="0.5"></td>
+    <td class="center dg-per">—</td>
+    <td><input type="text" class="dg-lv"></td>
+    <td><input type="number" class="dg-tm" min="0" step="1"></td>
+    <td><input type="text"></td></tr>`;
+}
+function dgRecalc() {
+  const q = s => document.querySelector(s);
+  if (!q('#dg-comp')) return;
+  const T = nnum(q('#dg-total').value);
+  const pc = v => T > 0 ? fmtN(v / T * 100) + '%' : '—';
+  const sum = sel => [...document.querySelectorAll(sel)].reduce((a, i) => a + nnum(i.value), 0);
+  [...document.querySelectorAll('.dg-a, .dg-e')].forEach(i => {
+    i.closest('tr').querySelector('.dg-pc').textContent = pc(nnum(i.value));
+  });
+  const sA = sum('.dg-a'), sE = sum('.dg-e'), G = sA + sE;
+  q('#dg-sumA').textContent = fmtN(sA); q('#dg-pA').textContent = pc(sA);
+  q('#dg-sumE').textContent = fmtN(sE); q('#dg-pE').textContent = pc(sE);
+  q('#dg-grand').textContent = fmtN(G); q('#dg-pG').textContent = pc(G);
+  const gs = q('#dg-gstat');
+  if (Math.abs(G - T) < 1e-9) { gs.textContent = '✔ مطابق للدرجة الكلية'; gs.className = 'center'; }
+  else { gs.textContent = G > T ? `⚠ زيادة ${fmtN(G - T)}` : `⚠ ينقص ${fmtN(T - G)}`; gs.className = 'center bad'; }
+
+  const W = nnum(q('#dg-written').value);
+  q('#dg-wshow').textContent = fmtN(W);
+  const rows = [...document.querySelectorAll('#dg-body tr')];
+  let tN = 0, tM = 0, tT = 0;
+  rows.forEach(r => {
+    const n = nnum(r.querySelector('.dg-n').value), m = nnum(r.querySelector('.dg-m').value);
+    tN += n; tM += m; tT += nnum(r.querySelector('.dg-tm').value);
+    r.querySelector('.dg-per').textContent = (n > 0 && m > 0) ? fmtN(m / n) : '—';
+  });
+  q('#dg-t-n').textContent = fmtN(tN); q('#dg-t-m').textContent = fmtN(tM); q('#dg-t-t').textContent = fmtN(tT);
+  const st = q('#dg-t-stat');
+  if (Math.abs(tM - W) < 1e-9) { st.textContent = '✔ مطابق للتحريري'; st.className = 'center'; }
+  else { st.textContent = tM > W ? `⚠ زيادة ${fmtN(tM - W)}` : `⚠ المتبقي ${fmtN(W - tM)}`; st.className = 'center bad'; }
+}
+function dgSplitEqual() {
+  const W = nnum(document.getElementById('dg-written').value);
+  const rows = [...document.querySelectorAll('#dg-body tr')];
+  const named = rows.filter(r => r.querySelector('.dg-pn').value.trim());
+  const use = named.length ? named : rows;
+  const dist = specDistribute(W, use.map(() => 1), 0.5);
+  rows.forEach(r => { r.querySelector('.dg-m').value = ''; });
+  use.forEach((r, i) => { r.querySelector('.dg-m').value = fmtN(dist[i]); });
+  dgRecalc();
+}
+function addDgRow() {
+  const b = document.getElementById('dg-body');
+  b.insertAdjacentHTML('beforeend', dgRowHTML(b.rows.length + 1));
+  dgRecalc();
+}
+function delDgRow() {
+  const b = document.getElementById('dg-body');
+  if (b.rows.length > 1) b.deleteRow(b.rows.length - 1);
+  dgRecalc();
+}
+
+function buildSpecForms() {
+  appendForm(51, 'جدول مواصفات الاختبار', `
+    <table class="form-table">
+      <tbody>
+        <tr><td class="td-label">المادة</td><td><input type="text"></td><td class="td-label">الصف / المستوى</td><td><input type="text"></td><td class="td-label">المسار</td><td><input type="text"></td></tr>
+        <tr><td class="td-label">نوع الاختبار</td><td><select><option>اختبار فترة</option><option>اختبار نهاية الفصل</option><option>اختبار الدور الثاني</option></select></td><td class="td-label">زمن الاختبار</td><td><input type="text"></td><td class="td-label">إعداد</td><td><input type="text" placeholder="المعلم / المعلمة"></td></tr>
+        <tr><td class="td-label">الدرجة الكلية للاختبار</td><td><input type="number" id="sp-total" value="40" min="1" step="0.5"></td><td class="td-label">دقة توزيع الدرجة</td><td><select id="sp-prec"><option value="1">درجة كاملة</option><option value="0.5">نصف درجة</option></select></td><td class="td-label">وضع التوزيع</td><td><label class="radio-item"><input type="checkbox" id="sp-auto" checked> توزيع تلقائي من عدد الحصص</label></td></tr>
+      </tbody>
+    </table>
+    <div class="section-divider"><span>المستويات المعرفية ونسبها (قابلة للتعديل)</span></div>
+    <table class="form-table" style="max-width:640px">
+      <tbody>
+        <tr><td class="td-label">المستوى المعرفي</td>
+          <td><input type="text" class="sp-lv-name" value="تذكر"></td>
+          <td><input type="text" class="sp-lv-name" value="فهم"></td>
+          <td><input type="text" class="sp-lv-name" value="تطبيق"></td>
+          <td><input type="text" class="sp-lv-name" value="مهارات عليا"></td>
+          <td class="td-label center">المجموع</td></tr>
+        <tr><td class="td-label">النسبة ٪</td>
+          <td><input type="number" class="sp-lv-pct" value="30" min="0"></td>
+          <td><input type="number" class="sp-lv-pct" value="30" min="0"></td>
+          <td><input type="number" class="sp-lv-pct" value="25" min="0"></td>
+          <td><input type="number" class="sp-lv-pct" value="15" min="0"></td>
+          <td class="center"><span id="sp-pct-sum" class="calc-chip">100%</span></td></tr>
+      </tbody>
+    </table>
+    <div class="section-divider"><span>جدول المواصفات</span></div>
+    <div class="time-table-wrap">
+    <table class="time-table" id="sp-table">
+      <thead>
+        <tr><th rowspan="2">م</th><th rowspan="2">الوحدة / الدرس / الموضوع</th><th rowspan="2">عدد الحصص</th><th rowspan="2">الوزن النسبي</th><th rowspan="2">درجة الموضوع</th><th colspan="4">توزيع الدرجة على المستويات المعرفية</th><th rowspan="2">المجموع</th><th rowspan="2">عدد الأسئلة</th><th rowspan="2">أرقام الأسئلة</th></tr>
+        <tr><th class="sp-lvh">تذكر</th><th class="sp-lvh">فهم</th><th class="sp-lvh">تطبيق</th><th class="sp-lvh">مهارات عليا</th></tr>
+      </thead>
+      <tbody id="sp-body">${Array.from({ length: 8 }, (_, i) => specRowHTML(i + 1)).join('')}</tbody>
+      <tbody>
+        <tr class="gold-row"><td colspan="2" class="day-cell">المجموع الفعلي</td><td class="td-total" id="sp-t-ses">0</td><td class="td-total" id="sp-t-w">0%</td><td class="td-total" id="sp-t-mk">0</td><td class="td-total" id="sp-t-l0">0</td><td class="td-total" id="sp-t-l1">0</td><td class="td-total" id="sp-t-l2">0</td><td class="td-total" id="sp-t-l3">0</td><td class="td-total" id="sp-t-all">0</td><td class="td-total" id="sp-t-qn">0</td><td></td></tr>
+        <tr class="gold-row"><td colspan="2" class="day-cell">المستهدف من النسب</td><td></td><td>100%</td><td id="sp-g-mk">0</td><td id="sp-g-l0">0</td><td id="sp-g-l1">0</td><td id="sp-g-l2">0</td><td id="sp-g-l3">0</td><td id="sp-g-all">0</td><td></td><td></td></tr>
+      </tbody>
+    </table></div>
+    <div id="sp-status" class="info-box no-print"></div>
+    <div class="sp-tools no-print">
+      <button type="button" class="btn-mini" onclick="addSpecRow()">➕ إضافة صف</button>
+      <button type="button" class="btn-mini" onclick="delSpecRow()">➖ حذف آخر صف</button>
+      <button type="button" class="btn-mini" onclick="specRecalc(true);showToast('أُعيد التوزيع التلقائي')">🔄 إعادة التوزيع التلقائي</button>
+      <button type="button" class="btn-mini" onclick="clearSpec()">🧹 مسح الأرقام</button>
+    </div>
+    <div class="spec-note no-print">الوزن النسبي = عدد حصص الموضوع ÷ مجموع الحصص. الدرجة تُوزَّع على المواضيع بحسب الوزن، ثم على المستويات المعرفية بحسب نسبها. عند إلغاء "توزيع تلقائي" يمكنك كتابة الدرجات بنفسك وتُحسب المجاميع فقط.</div>
+    <div class="sig-row sig-row-3" style="margin-top:12px">
+      <div class="sig-box"><label>معلم / معلمة المادة – الاسم:</label><input type="text"><label style="margin-top:6px">التوقيع:</label><input type="text"></div>
+      <div class="sig-box"><label>رئيس لجنة التصحيح والمراجعة:</label><input type="text"><label style="margin-top:6px">التوقيع:</label><input type="text"></div>
+      <div class="sig-box"><label>مدير المدرسة:</label><input type="text"><label style="margin-top:6px">التوقيع:</label><input type="text"></div>
+    </div>
+  `);
+
+  appendForm(52, 'تقسيم الدرجات على مكوّنات المادة وجزئيات الاختبار', `
+    <table class="form-table">
+      <tbody>
+        <tr><td class="td-label">المادة</td><td><input type="text"></td><td class="td-label">الصف / المستوى</td><td><input type="text"></td><td class="td-label">المسار</td><td><input type="text"></td></tr>
+        <tr><td class="td-label">الدرجة الكلية للمادة في الفصل</td><td><input type="number" id="dg-total" value="100" min="1" step="0.5"></td><td class="td-label">نوع الاختبار</td><td><select><option>اختبار نهاية الفصل</option><option>اختبار فترة</option><option>اختبار الدور الثاني</option></select></td><td class="td-label">زمن الاختبار التحريري</td><td><input type="text"></td></tr>
+      </tbody>
+    </table>
+    <div class="warn-box no-print">📌 الدرجات المبدئية في الجدول أمثلة للتوضيح فقط، عدّلها وفق لائحة تقويم الطالب المعمول بها لمرحلتك ومادتك، وستُحسب النسب والمجاميع تلقائيًا.</div>
+    <div class="section-divider"><span>أولًا: توزيع درجة المادة على مكوّنات التقويم</span></div>
+    <table class="form-table" id="dg-comp">
+      <thead><tr><th>المجموعة</th><th>المكوّن</th><th>الدرجة</th><th>النسبة من درجة المادة</th><th>ملاحظات</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="4" class="td-label center">أعمال الفصل</td><td><input type="text" value="المهام الأدائية"></td><td><input type="number" class="dg-a" value="10" min="0" step="0.5"></td><td class="center dg-pc">—</td><td><input type="text"></td></tr>
+        <tr><td><input type="text" value="المشاركة"></td><td><input type="number" class="dg-a" value="10" min="0" step="0.5"></td><td class="center dg-pc">—</td><td><input type="text"></td></tr>
+        <tr><td><input type="text" value="الاختبارات القصيرة"></td><td><input type="number" class="dg-a" value="20" min="0" step="0.5"></td><td class="center dg-pc">—</td><td><input type="text"></td></tr>
+        <tr><td class="td-label">مجموع أعمال الفصل</td><td class="center td-label" id="dg-sumA">0</td><td class="center td-label" id="dg-pA">—</td><td></td></tr>
+        <tr><td rowspan="3" class="td-label center">اختبار نهاية الفصل</td><td><input type="text" value="الشفهي / العملي"></td><td><input type="number" class="dg-e" value="10" min="0" step="0.5"></td><td class="center dg-pc">—</td><td><input type="text"></td></tr>
+        <tr><td><input type="text" value="التحريري"></td><td><input type="number" class="dg-e" id="dg-written" value="50" min="0" step="0.5"></td><td class="center dg-pc">—</td><td><input type="text"></td></tr>
+        <tr><td class="td-label">مجموع اختبار نهاية الفصل</td><td class="center td-label" id="dg-sumE">0</td><td class="center td-label" id="dg-pE">—</td><td></td></tr>
+        <tr class="gold-row"><td colspan="2" class="td-label">المجموع الكلي للمادة</td><td class="center td-label" id="dg-grand">0</td><td class="center td-label" id="dg-pG">—</td><td class="center" id="dg-gstat"></td></tr>
+      </tbody>
+    </table>
+    <div class="section-divider"><span>ثانيًا: تقسيم درجة الاختبار التحريري على جزئياته (الأسئلة)</span></div>
+    <div class="info-box">الدرجة المطلوب توزيعها على الاختبار التحريري: <strong id="dg-wshow">50</strong> درجة (تُؤخذ من جدول المكوّنات أعلاه).</div>
+    <table class="form-table" id="dg-parts">
+      <thead><tr><th>م</th><th>الجزء / السؤال</th><th>نوع الأسئلة</th><th>عدد الفقرات</th><th>درجة الجزء</th><th>درجة الفقرة</th><th>المستوى المعرفي المقيس</th><th>الزمن المقترح (دقيقة)</th><th>ملاحظات</th></tr></thead>
+      <tbody id="dg-body">${Array.from({ length: 6 }, (_, i) => dgRowHTML(i + 1)).join('')}</tbody>
+      <tbody>
+        <tr class="gold-row"><td colspan="3" class="td-label center">المجموع</td><td class="center td-label" id="dg-t-n">0</td><td class="center td-label" id="dg-t-m">0</td><td></td><td></td><td class="center td-label" id="dg-t-t">0</td><td class="center" id="dg-t-stat"></td></tr>
+      </tbody>
+    </table>
+    <div class="sp-tools no-print">
+      <button type="button" class="btn-mini" onclick="dgSplitEqual()">⚖️ توزيع الدرجة بالتساوي على الأجزاء</button>
+      <button type="button" class="btn-mini" onclick="addDgRow()">➕ إضافة جزء</button>
+      <button type="button" class="btn-mini" onclick="delDgRow()">➖ حذف آخر جزء</button>
+    </div>
+    <div class="sig-row sig-row-3" style="margin-top:12px">
+      <div class="sig-box"><label>معلم / معلمة المادة – الاسم:</label><input type="text"><label style="margin-top:6px">التوقيع:</label><input type="text"></div>
+      <div class="sig-box"><label>رئيس لجنة التصحيح والمراجعة:</label><input type="text"><label style="margin-top:6px">التوقيع:</label><input type="text"></div>
+      <div class="sig-box"><label>مدير المدرسة:</label><input type="text"><label style="margin-top:6px">التوقيع:</label><input type="text"></div>
+    </div>
+  `);
+
+  specRecalc(true);
+  dgRecalc();
+
+  document.addEventListener('input', e => {
+    const t = e.target;
+    if (!t.closest) return;
+    if (t.closest('#form-51')) specRecalc(t.matches('.sp-ses, #sp-total, .sp-lv-pct'));
+    else if (t.closest('#form-52')) dgRecalc();
+  });
+  document.addEventListener('change', e => {
+    const t = e.target;
+    if (!t.closest) return;
+    if (t.closest('#form-51') && t.matches('#sp-prec, #sp-auto')) specRecalc(true);
+  });
+}
+
+// =====================================================================
+// تصدير Word (docx) – من اليمين إلى اليسار في كل شيء
+// مولّد مستقل بالكامل (بدون مكتبات خارجية)
+// =====================================================================
+const WORD = (function () {
+  const NAVY = '1A3A5C', NAVYD = '0F2440', GOLD = 'C8A84B', GOLDL = 'E8C96A', LBL = 'EEF4FB', BORD = 'B8C7D6', GRAY = '7A8CA3';
+  let UW = 10206;          // العرض المتاح بالـ dxa
+  let inCell = false;
+
+  const X = s => String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  function rpr(f) {
+    const sz = f.sz || 20;
+    return '<w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>' +
+      (f.b ? '<w:b/><w:bCs/>' : '') +
+      (f.color ? `<w:color w:val="${f.color}"/>` : '') +
+      `<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/><w:rtl/><w:lang w:bidi="ar-SA"/></w:rPr>`;
+  }
+  function run1(t, f) { return `<w:r>${rpr(f || {})}<w:t xml:space="preserve">${X(t)}</w:t></w:r>`; }
+
+  // تنظيف المسافات في عناصر النص
+  function norm(items) {
+    const out = [];
+    let prevSpace = true;
+    items.forEach(it => {
+      if (it.br || it.tab) { out.push(it); prevSpace = true; return; }
+      let t = it.t.replace(/\s+/g, ' ');
+      if (prevSpace && t.charAt(0) === ' ') t = t.slice(1);
+      if (!t) return;
+      prevSpace = t.charAt(t.length - 1) === ' ';
+      out.push({ t, f: it.f });
+    });
+    for (let i = out.length - 1; i >= 0; i--) {
+      const it = out[i];
+      if (it.br || it.tab) continue;
+      it.t = it.t.replace(/ +$/, '');
+      if (!it.t) { out.splice(i, 1); continue; }
+      break;
+    }
+    return out;
+  }
+  function runs(items) {
+    return items.map(it => it.br ? '<w:r><w:br/></w:r>' : it.tab ? '<w:r><w:tab/></w:r>' : run1(it.t, it.f)).join('');
+  }
+  const vis = items => items.some(it => !it.br && !it.tab && it.t.trim() !== '');
+
+  function para(rx, o) {
+    o = o || {};
+    let p = '<w:pPr>';
+    if (o.keepNext) p += '<w:keepNext/>';
+    if (o.bdr) p += `<w:pBdr>${o.bdr}</w:pBdr>`;
+    if (o.shd) p += `<w:shd w:val="clear" w:color="auto" w:fill="${o.shd}"/>`;
+    p += '<w:bidi/>';
+    p += `<w:spacing w:before="${o.before || 0}" w:after="${o.after == null ? 40 : o.after}" w:line="${o.line || 264}" w:lineRule="auto"/>`;
+    if (o.ind) p += `<w:ind ${o.ind}/>`;
+    if (o.jc) p += `<w:jc w:val="${o.jc}"/>`;
+    p += '</w:pPr>';
+    return `<w:p>${p}${rx || ''}</w:p>`;
+  }
+  const emptyP = () => '<w:p><w:pPr><w:bidi/><w:spacing w:before="0" w:after="0"/></w:pPr></w:p>';
+  const spacer = () => '<w:p><w:pPr><w:bidi/><w:spacing w:before="0" w:after="0" w:line="100" w:lineRule="exact"/></w:pPr></w:p>';
+
+  function cssColor(c) {
+    if (!c) return null;
+    if (/primary/.test(c)) return NAVY;
+    if (/muted/.test(c)) return '5A7090';
+    if (/gold-dark/.test(c)) return 'A07830';
+    const m = /rgb\((\d+),\s*(\d+),\s*(\d+)/.exec(c);
+    if (m) return [m[1], m[2], m[3]].map(v => (+v).toString(16).padStart(2, '0')).join('').toUpperCase();
+    const h = /^#([0-9a-f]{6})$/i.exec(c);
+    return h ? h[1].toUpperCase() : null;
+  }
+  function stFrom(n, st) {
+    const s = n.style; if (!s) return st;
+    const o = { f: Object.assign({}, st.f), jc: st.jc, cell: st.cell };
+    if (s.textAlign === 'center' || (n.classList && n.classList.contains('center'))) o.jc = 'center';
+    if (/^(700|800|900|bold)$/.test(s.fontWeight)) o.f.b = true;
+    const col = cssColor(s.color); if (col) o.f.color = col;
+    const m = /([\d.]+)rem/.exec(s.fontSize || '');
+    if (m) o.f.sz = Math.max(14, Math.min(26, Math.round(parseFloat(m[1]) * 22)));
+    return o;
+  }
+
+  // ----- العناصر السطرية -----
+  function placeholderDate(n) {
+    const p = n.getAttribute('placeholder') || '';
+    return /^\/\s*\//.test(p) ? p : '';
+  }
+  function dots(n) {
+    const px = parseInt(n.style.minWidth || n.style.width || '') || 110;
+    return '.'.repeat(Math.max(6, Math.min(40, Math.round(px / 8))));
+  }
+  function inl(n, f, items) {
+    if (n.nodeType === 3) { items.push({ t: n.textContent, f }); return; }
+    if (n.nodeType !== 1) return;
+    const tag = n.tagName, cl = n.classList;
+    if (cl.contains('no-print') || (n.style && n.style.display === 'none')) return;
+    if (tag === 'BR') { items.push({ br: 1 }); return; }
+    if (tag === 'INPUT') {
+      const ty = n.type;
+      if (ty === 'checkbox' || ty === 'radio') { items.push({ t: n.checked ? '☒' : '☐', f }); return; }
+      if (n.value) { items.push({ t: n.value, f }); return; }
+      const ph = placeholderDate(n);
+      if (ph) items.push({ t: ph, f: Object.assign({}, f, { color: GRAY }) });
+      else if (!inCell) items.push({ t: dots(n), f: Object.assign({}, f, { color: GRAY }) });
+      return;
+    }
+    if (tag === 'SELECT') {
+      const o = n.options[n.selectedIndex];
+      if (o && o.text.trim()) items.push({ t: o.text, f });
+      else if (!inCell) items.push({ t: '........', f: Object.assign({}, f, { color: GRAY }) });
+      return;
+    }
+    if (tag === 'TEXTAREA') {
+      const ls = (n.value || '').split('\n');
+      ls.forEach((l, i) => { if (i) items.push({ br: 1 }); items.push({ t: l, f }); });
+      return;
+    }
+    if (tag === 'LABEL' && cl.contains('radio-item')) {
+      const inp = n.querySelector('input');
+      items.push({ t: (inp && inp.checked ? '☒' : '☐') + ' ', f });
+      n.childNodes.forEach(c => { if (c.nodeType === 3 || (c.nodeType === 1 && c.tagName !== 'INPUT')) inl(c, f, items); });
+      items.push({ t: '      ', f });
+      return;
+    }
+    const f2 = (tag === 'STRONG' || tag === 'B') ? Object.assign({}, f, { b: true }) : f;
+    n.childNodes.forEach(c => inl(c, f2, items));
+  }
+
+  // ----- الجداول -----
+  function rowTable(widths, cells, o) {
+    o = o || {};
+    const bv = o.dash ? 'dashed' : 'single', bs = o.bsz || 6, bc = o.bord || BORD;
+    const bd = ['top', 'left', 'bottom', 'right', 'insideH', 'insideV']
+      .map(s => `<w:${s} w:val="${bv}" w:sz="${bs}" w:space="0" w:color="${bc}"/>`).join('');
+    const tw = widths.reduce((a, b) => a + b, 0);
+    return `<w:tbl><w:tblPr><w:bidiVisual/><w:tblW w:w="${tw}" w:type="dxa"/><w:tblBorders>${bd}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="50" w:type="dxa"/><w:left w:w="110" w:type="dxa"/><w:bottom w:w="50" w:type="dxa"/><w:right w:w="110" w:type="dxa"/></w:tblCellMar></w:tblPr>` +
+      `<w:tblGrid>${widths.map(w => `<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>` +
+      `<w:tr><w:trPr><w:cantSplit/></w:trPr>${cells.map((c, i) => {
+        const fill = c.fill || o.fill;
+        return `<w:tc><w:tcPr><w:tcW w:w="${widths[i]}" w:type="dxa"/>${fill ? `<w:shd w:val="clear" w:color="auto" w:fill="${fill}"/>` : ''}<w:vAlign w:val="center"/></w:tcPr>${c.x || emptyP()}</w:tc>`;
+      }).join('')}</w:tr></w:tbl>` + spacer();
+  }
+
+  function convTable(t) {
+    const trs = [...t.rows];
+    if (!trs.length) return '';
+    const occ = trs.map(() => []);
+    const info = trs.map(() => []);
+    trs.forEach((tr, ri) => {
+      let c = 0;
+      [...tr.cells].forEach(td => {
+        while (occ[ri][c]) c++;
+        const cs = Math.max(1, td.colSpan || 1);
+        const rs = Math.max(1, Math.min(td.rowSpan || 1, trs.length - ri));
+        for (let rr = 0; rr < rs; rr++) {
+          for (let cc = 0; cc < cs; cc++) occ[ri + rr][c + cc] = true;
+          if (rr > 0) info[ri + rr].push({ c, cs, cont: true });
+        }
+        info[ri].push({ c, cs, rs, td });
+        c += cs;
+      });
+    });
+    let maxC = 0; occ.forEach(o => { maxC = Math.max(maxC, o.length); });
+    // أوزان الأعمدة
+    const wts = new Array(maxC).fill(0);
+    info.forEach(row => row.forEach(x => {
+      if (x.cont || x.cs > 1) return;
+      const td = x.td, txt = (td.textContent || '').replace(/\s+/g, ' ').trim();
+      let w = 0;
+      const ip = td.querySelector('input,select,textarea');
+      if (td.tagName === 'TH') w = Math.min(16, txt.length * 0.75);
+      else if (td.classList.contains('td-label') || td.classList.contains('day-cell')) w = Math.min(20, txt.length * 0.85);
+      else if (!ip) w = Math.min(22, txt.length * 0.8);
+      if (ip) {
+        const ty = ip.type;
+        w = Math.max(w, ty === 'time' ? 9 : ty === 'number' ? 7 : ip.tagName === 'SELECT' ? 12 : ip.classList.contains('sp-name') ? 22 : 12);
+      }
+      if (w > wts[x.c]) wts[x.c] = w;
+    }));
+    for (let i = 0; i < maxC; i++) wts[i] = Math.max(wts[i] || 10, 4.5);
+    let tw = UW;
+    const pxs = parseInt(t.style.maxWidth || t.style.width || '');
+    if (pxs) tw = Math.min(UW, Math.max(5000, pxs * 18));
+    const sw = wts.reduce((a, b) => a + b, 0);
+    const colW = wts.map(w => Math.round(tw * w / sw));
+    colW[maxC - 1] += tw - colW.reduce((a, b) => a + b, 0);
+    const sz = maxC <= 4 ? 20 : maxC <= 6 ? 19 : maxC <= 9 ? 17 : maxC <= 12 ? 16 : maxC <= 16 ? 14 : 13;
+    const isTime = t.classList.contains('time-table');
+
+    const rowsXml = trs.map((tr, ri) => {
+      const isHead = tr.parentNode.tagName === 'THEAD';
+      const hasIn = !!tr.querySelector('input,select,textarea');
+      const trPr = '<w:trPr><w:cantSplit/>' + (hasIn && !isHead ? '<w:trHeight w:val="420" w:hRule="atLeast"/>' : '') + (isHead ? '<w:tblHeader/>' : '') + '</w:trPr>';
+      const cells = info[ri].sort((a, b) => a.c - b.c).map(x => {
+        let wd = 0; for (let k = 0; k < x.cs; k++) wd += colW[x.c + k];
+        if (x.cont) return `<w:tc><w:tcPr><w:tcW w:w="${wd}" w:type="dxa"/>${x.cs > 1 ? `<w:gridSpan w:val="${x.cs}"/>` : ''}<w:vMerge/></w:tcPr>${emptyP()}</w:tc>`;
+        const td = x.td, th = td.tagName === 'TH';
+        const lab = td.classList.contains('td-label') || td.classList.contains('day-cell');
+        let fill = null, jc = null; const f = { sz };
+        if (th) { fill = NAVY; f.b = true; f.color = 'FFFFFF'; jc = 'center'; }
+        else if (lab) { fill = LBL; f.b = true; f.color = NAVY; }
+        else if (td.classList.contains('td-total')) { fill = 'FFFBEF'; f.b = true; f.color = NAVY; }
+        if (tr.classList.contains('gold-row') && !fill) fill = 'FFFBEF';
+        if (th && t.classList.contains('gold-header')) fill = 'A07830';
+        if (td.classList.contains('center') || isTime || td.style.textAlign === 'center') jc = 'center';
+        const prev = inCell; inCell = true;
+        const st = stFrom(td, { f, jc, cell: true });
+        const content = blocks(td, st);
+        inCell = prev;
+        return `<w:tc><w:tcPr><w:tcW w:w="${wd}" w:type="dxa"/>${x.cs > 1 ? `<w:gridSpan w:val="${x.cs}"/>` : ''}${x.rs > 1 ? '<w:vMerge w:val="restart"/>' : ''}${fill ? `<w:shd w:val="clear" w:color="auto" w:fill="${fill}"/>` : ''}<w:vAlign w:val="center"/></w:tcPr>${content || emptyP()}</w:tc>`;
+      }).join('');
+      return `<w:tr>${trPr}${cells}</w:tr>`;
+    }).join('');
+    const bd = ['top', 'left', 'bottom', 'right', 'insideH', 'insideV']
+      .map(s => `<w:${s} w:val="single" w:sz="4" w:space="0" w:color="${BORD}"/>`).join('');
+    return `<w:tbl><w:tblPr><w:bidiVisual/><w:tblW w:w="${tw}" w:type="dxa"/><w:tblBorders>${bd}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="30" w:type="dxa"/><w:left w:w="70" w:type="dxa"/><w:bottom w:w="30" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tblCellMar></w:tblPr>` +
+      `<w:tblGrid>${colW.map(w => `<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${rowsXml}</w:tbl>` + spacer();
+  }
+
+  // ----- عناصر خاصة -----
+  function convLetterhead(n) {
+    const ta = n.querySelector('textarea');
+    const lines = (ta ? ta.value : '').split('\n').filter(s => s.trim() !== '');
+    const rightX = lines.map(l => para(run1(l.trim(), { b: true, color: NAVY, sz: 19 }), { after: 20 })).join('') || emptyP();
+    const leftX = [...n.querySelectorAll('.lh-row')].map(r => {
+      const lab = r.querySelector('.lh-label'), inp = r.querySelector('input');
+      const v = inp ? inp.value.trim() : '';
+      const items = [{ t: (lab ? lab.textContent.trim() : '') + ' ', f: { b: true, color: NAVY, sz: 18 } },
+        v ? { t: v, f: { sz: 18 } } : { t: '..............', f: { sz: 18, color: GRAY } }];
+      return para(runs(items), { after: 20 });
+    }).join('') || emptyP();
+    const wL = Math.round(UW * 0.42);
+    return rowTable([UW - wL, wL], [{ x: rightX }, { x: leftX }], { fill: 'F4F8FC', bord: GOLD, bsz: 8 });
+  }
+  function convTitle(n) {
+    const sp = [...n.children];
+    const mk = (el, isLabel) => para(run1(el ? el.textContent.trim() : '', isLabel ? { color: '9FB2C8', sz: 17 } : { b: true, color: GOLDL, sz: 20 }), { after: 0 });
+    const ws = [0.15, 0.55, 0.15, 0.15].map(p => Math.round(UW * p));
+    ws[1] += UW - ws.reduce((a, b) => a + b, 0);
+    return rowTable(ws, [0, 1, 2, 3].map(i => ({ x: mk(sp[i], i % 2 === 0) })), { fill: NAVYD, bord: NAVYD });
+  }
+  function sigBoxXml(box) {
+    let x = '';
+    [...box.children].forEach(c => {
+      if (c.tagName === 'LABEL') x += para(run1(c.textContent.trim(), { b: true, color: NAVY, sz: 18 }), { before: 20, after: 20, keepNext: true });
+      else if (c.tagName === 'INPUT') {
+        const v = c.value.trim() || placeholderDate(c);
+        const r = v ? run1(v, { sz: 19, color: c.value.trim() ? null : GRAY }) : run1(' ', { sz: 22 });
+        x += para(r, { bdr: `<w:bottom w:val="single" w:sz="6" w:space="1" w:color="${BORD}"/>`, after: 60, before: 40 });
+      }
+    });
+    return x || emptyP();
+  }
+  function convSig(boxes) {
+    const N = boxes.length;
+    const ws = new Array(N).fill(Math.floor(UW / N));
+    ws[N - 1] += UW - ws.reduce((a, b) => a + b, 0);
+    return rowTable(ws, boxes.map(b => ({ x: sigBoxXml(b) })), { fill: 'F8FAFC' });
+  }
+  function textareaBox(ta) {
+    const ls = (ta.value || '').split('\n');
+    while (ls.length < 3) ls.push('');
+    const x = ls.map(l => para(l.trim() ? run1(l, { sz: 20 }) : run1(' ', { sz: 20 }), { after: 20 })).join('');
+    return rowTable([UW], [{ x }], {});
+  }
+  function bullet(n, st) {
+    const items = [{ t: '●', f: { color: GOLD, sz: 16 } }, { tab: 1 }];
+    n.childNodes.forEach(c => inl(c, st.f, items));
+    return para(runs(norm(items)), { ind: 'w:left="300" w:hanging="300"', after: 30 });
+  }
+  function divider(n) {
+    const bd = `<w:top w:val="single" w:sz="4" w:space="3" w:color="${BORD}"/><w:bottom w:val="single" w:sz="4" w:space="3" w:color="${BORD}"/>`;
+    return para(run1(n.textContent.trim(), { b: true, color: NAVY, sz: 19 }), { jc: 'center', before: 140, after: 100, keepNext: true, bdr: bd, shd: LBL });
+  }
+
+  // ----- محوّل الكتل -----
+  function isBlockEl(n) {
+    const t = n.tagName;
+    return t === 'DIV' || t === 'P' || t === 'TABLE' || /^H[1-6]$/.test(t) ||
+      (t === 'TEXTAREA' && n.classList.contains('field-textarea'));
+  }
+  function blockEl(n, st) {
+    const tag = n.tagName, cl = n.classList;
+    if (tag === 'TABLE') return convTable(n);
+    if (tag === 'TEXTAREA') return textareaBox(n);
+    if (cl.contains('letterhead')) return convLetterhead(n);
+    if (cl.contains('model-title-row')) return convTitle(n);
+    if (cl.contains('section-intro') || cl.contains('info-box') || cl.contains('warn-box')) {
+      const k = cl.contains('warn-box') ? { fill: 'FFF8E1', bord: GOLD } : cl.contains('info-box') ? { fill: 'E8F4FD', bord: 'BEE3F8' } : { fill: 'F8FBFF', bord: GOLD };
+      const x = blocks(n, { f: { sz: 19, color: '1A2A3A' }, jc: null });
+      return rowTable([UW], [{ x }], k);
+    }
+    if (cl.contains('tasks-section')) {
+      let x = '';
+      [...n.children].forEach(c => {
+        if (c.classList.contains('tasks-title')) x += para(run1(c.textContent.trim(), { b: true, color: NAVY, sz: 20 }), { shd: LBL, before: 80, after: 50, keepNext: true });
+        else if (c.classList.contains('task-item')) x += bullet(c, { f: { sz: 19, color: '1A2A3A' } });
+      });
+      return x;
+    }
+    if (cl.contains('task-item')) return bullet(n, { f: { sz: 19, color: '1A2A3A' } });
+    if (cl.contains('section-divider')) return divider(n);
+    if (cl.contains('sig-row')) return convSig([...n.children].filter(c => c.classList.contains('sig-box')));
+    if (cl.contains('field-group')) {
+      let x = '';
+      [...n.children].forEach(c => {
+        if (c.tagName === 'LABEL') x += para(run1(c.textContent.trim(), { b: true, color: NAVY, sz: 19 }), { keepNext: true, after: 30 });
+        else if (c.tagName === 'TEXTAREA') x += textareaBox(c);
+        else if (c.tagName === 'INPUT') x += sigBoxXml({ children: [c] });
+      });
+      return x;
+    }
+    const kids = [...n.children];
+    if (kids.length && kids.every(k => k.classList.contains('sig-box'))) return convSig(kids);
+    const sa = n.getAttribute('style') || '';
+    if (/dashed/.test(sa)) {
+      const x = blocks(n, stFrom(n, st));
+      const w = Math.round(UW * 0.72);
+      return rowTable([w], [{ x }], { dash: true, bord: GOLD, bsz: 18 });
+    }
+    if (/gradient/.test(sa)) {
+      const x = blocks(n, { f: { sz: 20, color: 'FFFFFF' }, jc: 'center' });
+      return rowTable([UW], [{ x }], { fill: NAVY, bord: NAVY });
+    }
+    return blocks(n, stFrom(n, st));
+  }
+  function blocks(el, st) {
+    let out = '', buf = [];
+    const flush = () => {
+      if (!buf.length) return;
+      const items = [];
+      buf.forEach(n => inl(n, st.f, items));
+      buf = [];
+      const it = norm(items);
+      if (vis(it)) out += para(runs(it), { jc: st.jc, after: st.cell ? 20 : 60 });
+    };
+    el.childNodes.forEach(n => {
+      if (n.nodeType === 3) { buf.push(n); return; }
+      if (n.nodeType !== 1) return;
+      if (n.classList.contains('no-print') || n.tagName === 'SCRIPT' || n.tagName === 'STYLE' || (n.style && n.style.display === 'none')) return;
+      if (isBlockEl(n)) { flush(); out += blockEl(n, st); }
+      else buf.push(n);
+    });
+    flush();
+    return out;
+  }
+
+  // ----- ملف docx -----
+  const crcT = (() => { const t = new Uint32Array(256); for (let i = 0; i < 256; i++) { let c = i; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[i] = c >>> 0; } return t; })();
+  const crc32 = d => { let c = 0xFFFFFFFF; for (let i = 0; i < d.length; i++) c = crcT[(c ^ d[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  function zipStore(files) {
+    const enc = new TextEncoder(), chunks = [], central = []; let off = 0;
+    files.forEach(f => {
+      const nb = enc.encode(f.n), d = enc.encode(f.d), c = crc32(d);
+      const lh = new DataView(new ArrayBuffer(30));
+      lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true);
+      lh.setUint16(8, 0, true); lh.setUint16(10, 0, true); lh.setUint16(12, 0x21, true);
+      lh.setUint32(14, c, true); lh.setUint32(18, d.length, true); lh.setUint32(22, d.length, true);
+      lh.setUint16(26, nb.length, true); lh.setUint16(28, 0, true);
+      chunks.push(new Uint8Array(lh.buffer), nb, d);
+      const ch = new DataView(new ArrayBuffer(46));
+      ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true);
+      ch.setUint16(10, 0, true); ch.setUint16(12, 0, true); ch.setUint16(14, 0x21, true);
+      ch.setUint32(16, c, true); ch.setUint32(20, d.length, true); ch.setUint32(24, d.length, true);
+      ch.setUint16(28, nb.length, true); ch.setUint32(42, off, true);
+      central.push(new Uint8Array(ch.buffer), nb);
+      off += 30 + nb.length + d.length;
+    });
+    const cd = central.reduce((a, x) => a + x.length, 0);
+    const end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+    end.setUint32(12, cd, true); end.setUint32(16, off, true);
+    return new Blob([...chunks, ...central, new Uint8Array(end.buffer)],
+      { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+  }
+
+  const NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  const HEAD = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+
+  function build(card, forceLandscape) {
+    const body = card.querySelector('.card-body');
+    let land = forceLandscape;
+    body.querySelectorAll('table').forEach(t => {
+      let m = 0;
+      [...t.rows].forEach(r => { let c = 0; [...r.cells].forEach(td => { c += td.colSpan || 1; }); m = Math.max(m, c); });
+      if (m >= 11) land = true;
+    });
+    const PW = land ? 16838 : 11906, PH = land ? 11906 : 16838, MG = 850;
+    UW = PW - 2 * MG; inCell = false;
+    const bodyXml = blocks(body, { f: { sz: 20, color: '1A2A3A' }, jc: null });
+    const doc = `${HEAD}<w:document ${NS}><w:body>${bodyXml}${emptyP()}<w:sectPr><w:pgSz w:w="${PW}" w:h="${PH}"${land ? ' w:orient="landscape"' : ''}/><w:pgMar w:top="${MG}" w:right="${MG}" w:bottom="${MG}" w:left="${MG}" w:header="400" w:footer="400" w:gutter="0"/><w:bidi/></w:sectPr></w:body></w:document>`;
+    const styles = `${HEAD}<w:styles ${NS}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="20"/><w:szCs w:val="20"/><w:lang w:val="ar-SA" w:bidi="ar-SA"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:bidi/><w:spacing w:after="40"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style><w:style w:type="table" w:default="1" w:styleId="TableNormal"><w:name w:val="Normal Table"/><w:uiPriority w:val="99"/><w:semiHidden/><w:unhideWhenUsed/><w:tblPr><w:tblInd w:w="0" w:type="dxa"/><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="108" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:right w:w="108" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style></w:styles>`;
+    const types = `${HEAD}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>`;
+    const rels = `${HEAD}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
+    const drels = `${HEAD}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`;
+    return zipStore([
+      { n: '[Content_Types].xml', d: types }, { n: '_rels/.rels', d: rels },
+      { n: 'word/document.xml', d: doc }, { n: 'word/styles.xml', d: styles },
+      { n: 'word/_rels/document.xml.rels', d: drels }
+    ]);
+  }
+  return { build };
+})();
+
+function exportWord() {
+  if (!currentForm) { alert('الرجاء اختيار نموذج أولاً قبل التصدير.'); return; }
+  const card = document.getElementById('form-' + currentForm);
+  if (!card) return;
+  const title = ((card.querySelector('.card-header-title') || {}).textContent || '').trim();
+  const land = document.getElementById('printOrientation').value === 'landscape';
+  let blob;
+  try { blob = WORD.build(card, land); }
+  catch (err) { console.error(err); alert('تعذّر إنشاء ملف Word لهذا النموذج.'); return; }
+  const safe = ('نموذج ' + currentForm + ' - ' + title).replace(/[^\p{L}\p{N} ._-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 70);
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = safe + '.docx';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  showToast('تم تصدير النموذج إلى Word');
+}
+
 // ===== INIT =====
 generateRemainingForms();
+initDates();
 applyGlobalSettings();
 
 // Mark touched inputs
 document.addEventListener('input', function(e) {
   if (e.target.classList.contains('g-school') || e.target.classList.contains('g-year') ||
-      e.target.classList.contains('g-term') || e.target.classList.contains('g-round') ||
+      e.target.classList.contains('g-term') || e.target.classList.contains('g-round') || e.target.classList.contains('g-date') ||
       e.target.classList.contains('g-org')) {
     e.target._touched = true;
   }
